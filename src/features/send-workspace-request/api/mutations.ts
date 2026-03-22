@@ -1,9 +1,15 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { messageKeys, MessageRole, MessageStatus } from "@/entities/WorkspaceMessage";
-import type { WorkspaceMessage } from "@/entities/WorkspaceMessage";
-import type { SendMessageRequestDto } from "@/entities/WorkspaceMessage/api/dto";
-import { messageApi } from "@/entities/WorkspaceMessage/api/messageApi";
+import type {
+  WorkspaceMessage,
+  SendMessageRequestDto,
+} from "@/entities/WorkspaceMessage";
+import {
+  messageKeys,
+  MessageRole,
+  MessageStatus,
+  messageApi,
+} from "@/entities/WorkspaceMessage";
 import type { PaginatedResponse } from "@/shared/types/pagination";
 import type { InfiniteData } from "@tanstack/react-query";
 

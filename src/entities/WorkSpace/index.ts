@@ -16,3 +16,4 @@ export {
   useWorkspaceQuery,
 } from "./api/queries";
 export type { InfiniteWorkspaces } from "./api/queries";
+export { workspaceApi } from "./api/api";

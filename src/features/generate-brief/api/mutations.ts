@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { briefKeys } from "@/entities/WorkspaceBrief";
-import { briefApi } from "@/entities/WorkspaceBrief/api/briefApi";
+import { briefKeys, briefApi } from "@/entities/WorkspaceBrief";
 
 export function useCreateBriefMutation(workspaceId: string) {
   const qc = useQueryClient();

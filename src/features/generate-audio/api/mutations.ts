@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { audioKeys } from "@/entities/WorkspaceAudio";
-import { audioApi } from "@/entities/WorkspaceAudio/api/audioApi";
+import { audioKeys, audioApi } from "@/entities/WorkspaceAudio";
 
 export function useCreateAudioMutation(workspaceId: string) {
   const qc = useQueryClient();

@@ -1,8 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { noteKeys, extractNoteTitle } from "@/entities/WorkspaceNote";
 import type { WorkspaceNote, WorkspaceNoteSummary } from "@/entities/WorkspaceNote";
-import { noteApi } from "@/entities/WorkspaceNote/api/noteApi";
+import { noteKeys, extractNoteTitle, noteApi } from "@/entities/WorkspaceNote";
 import type { JSONContent } from "@tiptap/react";
 
 export function useCreateNoteMutation(workspaceId: string) {

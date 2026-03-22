@@ -1,8 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { infiniteListKey, updateWorkspaceInPages } from "@/entities/WorkSpace";
 import type { InfiniteWorkspaces } from "@/entities/WorkSpace";
-import { workspaceApi } from "@/entities/WorkSpace/api/api";
+import {
+  infiniteListKey,
+  updateWorkspaceInPages,
+  workspaceApi,
+} from "@/entities/WorkSpace";
 
 export function useToggleFavoriteMutation() {
   const qc = useQueryClient();

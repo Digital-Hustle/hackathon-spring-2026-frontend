@@ -1,84 +1,261 @@
-# React + TypeScript + Vite
+<p align="center">
+  <img src="./public/image.png" alt="Project preview" width="100%" />
+</p>
 
-This template provides a minimal setup to get React working in Vite with HMR and some
-ESLint rules.
+# obCIdian
 
-Currently, two official plugins are available:
+Frontend-приложение для работы с рабочими пространствами, загруженными источниками,
+AI-чатом, заметками, аудио-материалами, отчётами и дополнительными studio-инструментами.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react)
-  uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in
-  [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc)
-  uses [SWC](https://swc.rs/) for Fast Refresh
+Проект построен на `React + TypeScript + Vite` и организован по `Feature-Sliced Design`,
+чтобы бизнес-логика, API, UI и сценарии пользователя были разложены по понятным слоям и не
+превращались в свалку.
 
-## React Compiler
+## Что умеет приложение
 
-The React Compiler is not enabled on this template because of its impact on dev & build
-performances. To add it, see
-[this documentation](https://react.dev/learn/react-compiler/installation).
+- работать с `workspace`-карточками и историей пространств;
+- загружать и обрабатывать `Source`-файлы;
+- вести AI-диалог внутри workspace;
+- создавать, редактировать и удалять заметки;
+- генерировать аудио и отчёты;
+- показывать studio-инструменты и дополнительные представления;
+- поддерживать авторизацию, профиль пользователя, фото профиля, темы и локализацию.
 
-## Expanding the ESLint configuration
+## Технологии
 
-If you are developing a production application, we recommend updating the configuration to
-enable type-aware lint rules:
+### Core
 
-```js
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
+- `React 19`
+- `TypeScript`
+- `Vite`
+- `React Router`
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Data layer и API
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+- `@tanstack/react-query` для query/mutation, кеширования и invalidation
+- `Axios` для HTTP-клиентов и интеграции с backend
+- `Zustand` для локального клиентского state
+
+### Forms и rich content
+
+- `React Hook Form`
+- `TipTap`
+
+### UI и UX
+
+- `Tailwind CSS 4`
+- `Radix UI`
+- `Lucide React`
+- `react-hot-toast`
+- `react-resizable-panels`
+- `@xyflow/react` для mind map canvas
+- `lottie-react`
+
+### Infrastructure
+
+- `ESLint`
+- `Prettier`
+- `Husky`
+- `lint-staged`
+
+## Архитектура
+
+Проект придерживается `Feature-Sliced Design`.
+
+### Слои
+
+- `app` — инициализация приложения, провайдеры, роутинг, глобальные стили
+- `pages` — страницы и композиция экранов
+- `widgets` — крупные блоки интерфейса
+- `features` — пользовательские сценарии и действия
+- `entities` — бизнес-сущности, их модели и минимальный UI/API
+- `shared` — переиспользуемая инфраструктура, ui-kit, утилиты, константы, конфиг
+
+### Почему такая структура
+
+- UI не знает детали backend-контрактов
+- бизнес-сценарии живут рядом со своей логикой
+- сущности не разрастаются до уровня приложения
+- публичные API модулей проходят через `index.ts`
+- зависимости идут только сверху вниз:
+  `pages -> widgets -> features -> entities -> shared`
+
+## Структура проекта
+
+```text
+src/
+├── app/
+│   ├── providers/
+│   ├── styles/
+│   └── types/
+├── pages/
+│   ├── MainPage/
+│   ├── WorkspacePage/
+│   ├── ProfilePage/
+│   ├── AudioPage/
+│   ├── BriefPage/
+│   └── ...
+├── widgets/
+│   ├── Navbar/
+│   ├── SourcesPanel/
+│   ├── StudioPanel/
+│   ├── WorkspaceHistoryPanel/
+│   ├── AuthWidget/
+│   └── ...
+├── features/
+│   ├── create-workspace/
+│   ├── edit-workspace/
+│   ├── toggle-workspace-favorite/
+│   ├── upload-source/
+│   ├── toggle-source-context/
+│   ├── send-workspace-request/
+│   ├── manage-workspace-notes/
+│   ├── edit-workspace-note/
+│   ├── generate-audio/
+│   ├── generate-brief/
+│   ├── EditableProfileCard/
+│   ├── ProfilePhotoUpload/
+│   └── ...
+├── entities/
+│   ├── WorkSpace/
+│   ├── Source/
+│   ├── WorkspaceMessage/
+│   ├── WorkspaceNote/
+│   ├── WorkspaceAudio/
+│   ├── WorkspaceBrief/
+│   ├── Profile/
+│   ├── ProfilePhoto/
+│   └── ...
+└── shared/
+    ├── api/
+    ├── assets/
+    ├── config/
+    ├── const/
+    ├── hooks/
+    ├── lib/
+    ├── types/
+    └── ui/
 ```
 
-You can also install
-[eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x)
-and
-[eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom)
-for React-specific lint rules:
+## Ключевые модули
 
-```js
-// eslint.config.js
-import reactX from "eslint-plugin-react-x";
-import reactDom from "eslint-plugin-react-dom";
+### `entities`
 
-export default defineConfig([
-  globalIgnores(["dist"]),
-  {
-    files: ["**/*.{ts,tsx}"],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs["recommended-typescript"],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-]);
+Содержит бизнес-сущности и их базовую модель:
+
+- `WorkSpace` — карточки и данные workspace
+- `Source` — загруженные файлы и их статусы
+- `WorkspaceMessage` — сообщения чата
+- `WorkspaceNote` — заметки редактора
+- `WorkspaceAudio` — аудио-материалы
+- `WorkspaceBrief` — отчёты
+- `Profile` / `ProfilePhoto` — профиль пользователя
+
+### `features`
+
+Содержит пользовательские сценарии:
+
+- создание и обновление workspace
+- переключение избранного
+- загрузка и переключение источников
+- отправка сообщений
+- управление заметками
+- генерация аудио и отчётов
+- редактирование профиля и загрузка фото
+- смена темы и языка
+
+### `widgets`
+
+Собирает сценарии и сущности в крупные интерфейсные блоки:
+
+- `Navbar`
+- `SourcesPanel`
+- `StudioPanel`
+- `WorkspaceHistoryPanel`
+- `AuthWidget`
+- `AppShell`
+
+## Работа с данными
+
+В проекте используется разделение на:
+
+- `api/dto` — контракты backend
+- `lib/mappers` — преобразование DTO в внутренние модели
+- `api/queries` — query-хуки сущностей
+- `features/*/api/mutations` — mutation-хуки пользовательских сценариев
+
+Это помогает:
+
+- не протаскивать сырые backend-ответы прямо в UI;
+- централизовать работу с кешем;
+- аккуратно делать optimistic update;
+- проще поддерживать API-контракты и эволюцию backend.
+
+## Запуск проекта
+
+### 1. Установка зависимостей
+
+```bash
+npm install
 ```
+
+### 2. Запуск в development
+
+```bash
+npm run dev
+```
+
+### 3. Сборка
+
+```bash
+npm run build
+```
+
+### 4. Предпросмотр production-сборки
+
+```bash
+npm run preview
+```
+
+## Полезные команды
+
+```bash
+npm run dev
+npm run build
+npm run typecheck
+npm run lint
+npm run lint:fix
+npm run format
+npm run format:fix
+```
+
+## Конвенции проекта
+
+- код пишется на `TypeScript`
+- импорты между слоями должны соблюдать FSD-направленность
+- feature-специфичные мутации и use-case логика живут в `features`
+- `entities` содержат только то, что действительно относится к бизнес-сущности
+- общая инфраструктура выносится в `shared`
+- публичная точка входа модуля — `index.ts`
+
+## UI и продуктовые сценарии
+
+Проект уже включает готовые сценарии для:
+
+- авторизации и guard-маршрутов;
+- загрузки файлов и polling по статусам;
+- optimistic update для части мутаций;
+- работы с editor-based заметками;
+- генерации AI-аудио и текстовых отчётов;
+- локализации интерфейса;
+- тёмной и светлой темы.
+
+## Дальнейшее развитие
+
+Логичные направления для роста проекта:
+
+- покрытие критичных flows автотестами;
+- унификация всех API-клиентов под единый auth/refresh flow;
+- более строгая проверка backend-контрактов;
+- визуализация ошибок и observability;
+- улучшение документации по env и деплою.

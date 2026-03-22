@@ -20,7 +20,6 @@ createRoot(document.getElementById("root")!).render(
           <ThemeProvider>
             <App />
           </ThemeProvider>
-          <ReactQueryDevtools initialIsOpen={false} />
         </QueryClientProvider>
       </BrowserRouter>
     </ErrorBoundary>

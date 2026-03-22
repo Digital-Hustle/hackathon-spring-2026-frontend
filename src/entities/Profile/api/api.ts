@@ -1,5 +1,5 @@
 import { $api } from "@/shared/api/api";
-import type { Profile } from "../model/types/profile.ts";
+import type { Profile } from "../model/types/profile";
 
 export const createProfile = async (payload: Profile): Promise<Profile> => {
   const { data } = await $api.post<Profile>("/profile/api/v1/profile", payload);

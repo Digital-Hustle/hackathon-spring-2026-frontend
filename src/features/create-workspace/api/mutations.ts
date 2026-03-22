@@ -1,8 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { workspaceKeys, mapWorkspaceDto } from "@/entities/WorkSpace";
 import type { Workspace } from "@/entities/WorkSpace";
-import { workspaceApi } from "@/entities/WorkSpace/api/api";
+import { workspaceKeys, mapWorkspaceDto, workspaceApi } from "@/entities/WorkSpace";
 
 export function useCreateWorkspaceMutation() {
   const qc = useQueryClient();

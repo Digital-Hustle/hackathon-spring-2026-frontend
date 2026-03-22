@@ -1,8 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { sourceKeys } from "@/entities/Source";
 import type { Source } from "@/entities/Source";
-import { sourceApi } from "@/entities/Source/api/sourceApi";
+import { sourceKeys, sourceApi } from "@/entities/Source";
 
 export function useToggleSourceMutation(workspaceId: string) {
   const qc = useQueryClient();

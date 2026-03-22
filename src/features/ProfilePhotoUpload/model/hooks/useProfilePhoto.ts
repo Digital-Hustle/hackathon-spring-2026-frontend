@@ -6,12 +6,9 @@ import {
   useState,
   type ChangeEvent,
 } from "react";
-import {
-  useProfilePhotoQuery,
-  useUploadPhotoMutation,
-  useUpdatePhotoMutation,
-  validatePhotoFile,
-} from "@/entities/ProfilePhoto";
+import { useProfilePhotoQuery, validatePhotoFile } from "@/entities/ProfilePhoto";
+
+import { useUploadPhotoMutation, useUpdatePhotoMutation } from "../../api/mutations";
 
 type UseProfilePhotoOptions = {
   profileId: string;

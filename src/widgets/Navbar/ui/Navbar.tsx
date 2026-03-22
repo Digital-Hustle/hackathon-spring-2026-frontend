@@ -11,7 +11,7 @@ import { LogoutButton } from "@/features/Logout";
 import { ThemeSwitcher } from "@/features/ThemeSwitcher";
 import logoSrc from "@/shared/assets/logo.svg";
 import { getRouteMain, getRouteProfile } from "@/shared/const/router";
-import { cn } from "@/shared/lib/utils.ts";
+import { cn } from "@/shared/lib/utils";
 import { AppLink } from "@/shared/ui/AppLink/AppLink";
 
 interface NavbarProps {

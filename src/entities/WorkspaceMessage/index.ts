@@ -4,3 +4,5 @@ export { mapMessageDto } from "./lib/mapMessageDto";
 export { MessageBubble } from "./ui/MessageBubble";
 export { MessageLoading } from "./ui/MessageLoading";
 export { messageKeys, useInfiniteHistoryQuery } from "./api/queries";
+export { messageApi } from "./api/messageApi";
+export type { SendMessageRequestDto } from "./api/dto";
