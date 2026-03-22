@@ -11,15 +11,7 @@ declare module "axios" {
 }
 
 export const $api = axios.create({
-  baseURL: "http://10.165.8.60:5001",
-});
-
-export const $test = axios.create({
-  baseURL: "http://10.165.8.60:5001",
-});
-
-export const $testaudio = axios.create({
-  baseURL: "http://10.165.8.60:5001",
+  baseURL: API_URL,
 });
 
 export const $authApi = axios.create({
