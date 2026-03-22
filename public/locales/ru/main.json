@@ -1,0 +1,11 @@
+{
+  "all": "Все",
+  "favorites": "Избранное",
+  "workspaces": "Рабочие пространства",
+  "workspacesDescription": "Ваши проекты и заметки",
+  "create": "Создать",
+  "searchPlaceholder": "Поиск пространств...",
+  "gridView": "Сетка",
+  "listView": "Список",
+  "noWorkspacesYet": "Рабочих пространств пока нет"
+}

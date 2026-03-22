@@ -1,35 +1,22 @@
 export interface SourceDto {
   id: string;
-  title: string;
-  type: string;
-  size: number | null;
-  is_selected: boolean;
-  created_at: string;
+  originalName: string;
+  contentType: string;
+  size: number;
+  status: string;
+  workspaceId: string;
+  createdAt: string;
 }
 
 export interface GetSourcesResponseDto {
-  items: SourceDto[];
-}
-
-export interface UploadSourceRequestDto {
-  file?: File;
-  url?: string;
-  type: string;
+  documents: SourceDto[];
 }
 
 export interface UploadSourceResponseDto {
   id: string;
-  title: string;
-  type: string;
+  originalName: string;
   size: number | null;
-  created_at: string;
-}
-
-export interface UpdateSourceContextDto {
-  is_selected: boolean;
-}
-
-export interface BulkUpdateSourceContextDto {
-  is_selected: boolean;
-  source_ids: string[];
+  status: string;
+  workspaceId: string;
+  createdAt: string;
 }

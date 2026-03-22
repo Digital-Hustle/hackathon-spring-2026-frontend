@@ -13,6 +13,7 @@ import {
   Strikethrough,
   Undo,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/utils";
 import type { Editor } from "@tiptap/react";
 
@@ -58,6 +59,7 @@ function ToolbarDivider() {
 }
 
 export function EditorToolbar({ editor }: EditorToolbarProps) {
+  const { t } = useTranslation("workspace");
   const iconSize = "h-3.5 w-3.5";
 
   return (
@@ -65,7 +67,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleBold().run()}
         isActive={editor.isActive("bold")}
-        title="Жирный"
+        title={t("bold")}
       >
         <Bold className={iconSize} />
       </ToolbarButton>
@@ -73,7 +75,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleItalic().run()}
         isActive={editor.isActive("italic")}
-        title="Курсив"
+        title={t("italic")}
       >
         <Italic className={iconSize} />
       </ToolbarButton>
@@ -81,7 +83,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleStrike().run()}
         isActive={editor.isActive("strike")}
-        title="Зачёркнутый"
+        title={t("strikethrough")}
       >
         <Strikethrough className={iconSize} />
       </ToolbarButton>
@@ -89,7 +91,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleCode().run()}
         isActive={editor.isActive("code")}
-        title="Код"
+        title={t("code")}
       >
         <Code className={iconSize} />
       </ToolbarButton>
@@ -99,7 +101,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
         isActive={editor.isActive("heading", { level: 1 })}
-        title="Заголовок 1"
+        title={t("heading1")}
       >
         <Heading1 className={iconSize} />
       </ToolbarButton>
@@ -107,7 +109,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
         isActive={editor.isActive("heading", { level: 2 })}
-        title="Заголовок 2"
+        title={t("heading2")}
       >
         <Heading2 className={iconSize} />
       </ToolbarButton>
@@ -115,7 +117,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
         isActive={editor.isActive("heading", { level: 3 })}
-        title="Заголовок 3"
+        title={t("heading3")}
       >
         <Heading3 className={iconSize} />
       </ToolbarButton>
@@ -125,7 +127,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleBulletList().run()}
         isActive={editor.isActive("bulletList")}
-        title="Маркированный список"
+        title={t("bulletList")}
       >
         <List className={iconSize} />
       </ToolbarButton>
@@ -133,7 +135,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleOrderedList().run()}
         isActive={editor.isActive("orderedList")}
-        title="Нумерованный список"
+        title={t("orderedList")}
       >
         <ListOrdered className={iconSize} />
       </ToolbarButton>
@@ -141,14 +143,14 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().toggleBlockquote().run()}
         isActive={editor.isActive("blockquote")}
-        title="Цитата"
+        title={t("quote")}
       >
         <Quote className={iconSize} />
       </ToolbarButton>
 
       <ToolbarButton
         onClick={() => editor.chain().focus().setHorizontalRule().run()}
-        title="Разделитель"
+        title={t("divider")}
       >
         <Minus className={iconSize} />
       </ToolbarButton>
@@ -158,7 +160,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().undo().run()}
         disabled={!editor.can().undo()}
-        title="Отменить"
+        title={t("undo")}
       >
         <Undo className={iconSize} />
       </ToolbarButton>
@@ -166,7 +168,7 @@ export function EditorToolbar({ editor }: EditorToolbarProps) {
       <ToolbarButton
         onClick={() => editor.chain().focus().redo().run()}
         disabled={!editor.can().redo()}
-        title="Повторить"
+        title={t("redo")}
       >
         <Redo className={iconSize} />
       </ToolbarButton>

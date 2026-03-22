@@ -1,5 +1,6 @@
 import { Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/Button/Button";
 
 interface AudioPlayerProps {
@@ -14,6 +15,7 @@ function formatTime(seconds: number): string {
 }
 
 export function AudioPlayer({ audioUrl, durationSeconds }: AudioPlayerProps) {
+  const { t } = useTranslation("audio");
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -87,7 +89,7 @@ export function AudioPlayer({ audioUrl, durationSeconds }: AudioPlayerProps) {
           size="icon-lg"
           onClick={togglePlay}
           disabled={!audioUrl}
-          aria-label={isPlaying ? "Пауза" : "Воспроизвести"}
+          aria-label={isPlaying ? t("pause") : t("play")}
         >
           {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
         </Button>

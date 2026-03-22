@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { getRouteProfile } from "@/shared/const/router";
 import { shouldShowFieldError } from "@/shared/lib/forms/shouldShowFieldError";
@@ -11,6 +11,7 @@ import type { LoginByUsernameParams } from "../model/types/loginSchema.ts";
 
 export const LoginForm = () => {
   const [serverError, setServerError] = useState<string | null>(null);
+  const { t } = useTranslation("auth");
   const loginMutation = useLoginMutation();
   const navigate = useNavigate();
 
@@ -36,7 +37,7 @@ export const LoginForm = () => {
       const data = await loginMutation.mutateAsync(values);
       navigate(getRouteProfile(data.id), { replace: true });
     } catch {
-      setServerError("Ошибка входа. Проверь логин и пароль.");
+      setServerError(t("loginError"));
     }
   });
 
@@ -58,14 +59,14 @@ export const LoginForm = () => {
             : undefined
         }
         {...register("username", {
-          required: "Введите username",
+          required: t("enterUsername"),
           minLength: {
             value: 3,
-            message: "Минимум 3 символа",
+            message: t("min3Chars"),
           },
           pattern: {
             value: /^\S+$/,
-            message: "Пробелы запрещены",
+            message: t("noSpaces"),
           },
         })}
       />
@@ -82,14 +83,14 @@ export const LoginForm = () => {
             : undefined
         }
         {...register("password", {
-          required: "Введите пароль",
+          required: t("enterPassword"),
           minLength: {
             value: 6,
-            message: "Минимум 6 символов",
+            message: t("min6Chars"),
           },
           pattern: {
             value: /^\S+$/,
-            message: "Пробелы запрещены",
+            message: t("noSpaces"),
           },
         })}
       />
@@ -106,7 +107,7 @@ export const LoginForm = () => {
         className="w-full"
         loading={pending}
       >
-        {pending ? "Входим…" : "Войти"}
+        {pending ? t("loggingIn") : t("loginButton")}
       </Button>
     </form>
   );

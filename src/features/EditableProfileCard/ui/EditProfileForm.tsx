@@ -1,4 +1,5 @@
 import { CalendarDays } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { shouldShowFieldError } from "@/shared/lib/forms/shouldShowFieldError";
 import { Input } from "@/shared/ui/Input/Input";
 import type { EditableProfileFormValues } from "../model/types/editableProfileFormValues";
@@ -10,6 +11,7 @@ type EditProfileFormProps = {
 };
 
 export function EditProfileForm(props: EditProfileFormProps) {
+  const { t } = useTranslation("profile");
   const { form, isEditing } = props;
 
   const {
@@ -25,7 +27,7 @@ export function EditProfileForm(props: EditProfileFormProps) {
       <div className="grid gap-4 md:grid-cols-2 xl:max-w-4xl">
         <Input
           id="profile-name"
-          label="Имя"
+          label={t("firstName")}
           disabled={!isEditing}
           size="lg"
           error={
@@ -37,22 +39,22 @@ export function EditProfileForm(props: EditProfileFormProps) {
             !isEditing ? "bg-muted/35 text-foreground opacity-100" : undefined
           }
           {...register("name", {
-            required: "Введите имя",
+            required: t("enterFirstName"),
             minLength: {
               value: 2,
-              message: "Минимум 2 символа",
+              message: t("min2Chars"),
             },
             maxLength: {
               value: 50,
-              message: "Максимум 50 символов",
+              message: t("max50Chars"),
             },
-            validate: (value) => value.trim().length > 0 || "Введите имя",
+            validate: (value) => value.trim().length > 0 || t("enterFirstName"),
           })}
         />
 
         <Input
           id="profile-surname"
-          label="Фамилия"
+          label={t("lastName")}
           disabled={!isEditing}
           size="lg"
           error={
@@ -64,22 +66,22 @@ export function EditProfileForm(props: EditProfileFormProps) {
             !isEditing ? "bg-muted/35 text-foreground opacity-100" : undefined
           }
           {...register("surname", {
-            required: "Введите фамилию",
+            required: t("enterLastName"),
             minLength: {
               value: 2,
-              message: "Минимум 2 символа",
+              message: t("min2Chars"),
             },
             maxLength: {
               value: 50,
-              message: "Максимум 50 символов",
+              message: t("max50Chars"),
             },
-            validate: (value) => value.trim().length > 0 || "Введите фамилию",
+            validate: (value) => value.trim().length > 0 || t("enterLastName"),
           })}
         />
 
         <Input
           id="profile-date-of-birth"
-          label="Дата рождения"
+          label={t("dateOfBirth")}
           type="date"
           disabled={!isEditing}
           size="lg"
@@ -93,17 +95,17 @@ export function EditProfileForm(props: EditProfileFormProps) {
             !isEditing ? "bg-muted/35 text-foreground opacity-100" : undefined
           }
           {...register("dateOfBirth", {
-            required: "Введите дату рождения",
+            required: t("enterDateOfBirth"),
             validate: (value) => {
               const pickedDate = new Date(value);
               const now = new Date();
 
               if (Number.isNaN(pickedDate.getTime())) {
-                return "Некорректная дата";
+                return t("invalidDate");
               }
 
               if (pickedDate > now) {
-                return "Дата рождения не может быть в будущем";
+                return t("dateInFuture");
               }
 
               return true;

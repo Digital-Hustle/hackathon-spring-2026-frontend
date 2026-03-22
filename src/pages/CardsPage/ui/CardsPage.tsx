@@ -1,17 +1,19 @@
 import { Construction, WalletCards } from "lucide-react";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { getRouteWorkspace } from "@/shared/const/router";
 import { ContentContainer } from "@/shared/ui/ContentContainer/ContentContainer";
 import { StudioPageHeader } from "@/shared/ui/StudioPageHeader/StudioPageHeader";
 
 const CardsPage = () => {
+  const { t } = useTranslation("cards");
   const { id = "" } = useParams<{ id: string }>();
 
   return (
     <>
       <StudioPageHeader
-        title="Карточки"
+        title={t("cards")}
         icon={WalletCards}
         backHref={getRouteWorkspace(id)}
       />
@@ -22,9 +24,9 @@ const CardsPage = () => {
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-500/15">
           <Construction className="h-7 w-7 text-cyan-400" />
         </div>
-        <h2 className="text-foreground mt-5 text-lg font-bold">В разработке</h2>
+        <h2 className="text-foreground mt-5 text-lg font-bold">{t("inDevelopment")}</h2>
         <p className="text-muted-foreground mt-2 max-w-sm text-center text-sm">
-          Флеш-карточки для запоминания скоро будут доступны. Мы работаем над этим.
+          {t("cardsDescription")}
         </p>
       </ContentContainer>
     </>

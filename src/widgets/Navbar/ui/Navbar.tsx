@@ -1,5 +1,6 @@
 import { ChevronDown, User2 } from "lucide-react";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 
 import { Link } from "react-router-dom";
 import { useProfileQuery } from "@/entities/Profile";
@@ -18,6 +19,7 @@ interface NavbarProps {
 }
 
 export const Navbar = memo(({ className }: NavbarProps) => {
+  const { t } = useTranslation("common");
   const authData = useUserStore((state) => state.authData);
   const profileId = authData?.id;
 
@@ -75,7 +77,7 @@ export const Navbar = memo(({ className }: NavbarProps) => {
 
                 <div className="hidden min-w-0 text-left sm:block">
                   <p className="max-w-[140px] truncate text-sm font-medium">{fullName}</p>
-                  <p className="text-muted-foreground text-xs">Открыть профиль</p>
+                  <p className="text-muted-foreground text-xs">{t("openProfile")}</p>
                 </div>
 
                 <ChevronDown className="text-muted-foreground hidden h-4 w-4 shrink-0 sm:block" />

@@ -1,27 +1,39 @@
+interface SpringSortDto {
+  empty: boolean;
+  sorted: boolean;
+  unsorted: boolean;
+}
+
 export interface MessageDto {
-  id: string;
-  is_user: boolean;
   content: string;
-  created_at: string;
-  source_references: number[];
+  ownedByUser: boolean;
 }
 
-export interface GetWorkspaceHistoryResponseDto {
-  items: MessageDto[];
-  total: number;
-  page: number;
-  limit: number;
+export interface MessagesPageDto {
+  content: MessageDto[];
+  totalElements: number;
+  totalPages: number;
+  size: number;
+  number: number;
+  numberOfElements: number;
+  first: boolean;
+  last: boolean;
+  empty: boolean;
+  pageable: {
+    pageNumber: number;
+    pageSize: number;
+    sort: SpringSortDto;
+    offset: number;
+    paged: boolean;
+    unpaged: boolean;
+  };
+  sort: SpringSortDto;
 }
 
-export interface SendWorkspaceRequestDto {
-  content: string;
-  source_ids: string[];
+export interface GetMessagesResponseDto {
+  messages: MessagesPageDto;
 }
 
-export interface SendWorkspaceRequestResponseDto {
-  id: string;
+export interface SendMessageRequestDto {
   content: string;
-  is_user: boolean;
-  created_at: string;
-  source_references: number[];
 }

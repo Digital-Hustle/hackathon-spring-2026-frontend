@@ -1,3 +1,3 @@
-import { ForbiddenPageAsync } from "@/pages/ForbiddenPage/ui/ForbiddenPage.async.tsx";
+import { ForbiddenPageAsync } from "@/pages/ForbiddenPage/ui/ForbiddenPage.async";
 
 export { ForbiddenPageAsync as ForbiddenPage };

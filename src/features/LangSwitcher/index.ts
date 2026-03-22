@@ -1,3 +1,3 @@
-import { LangSwitcher } from "./ui/LangSwitcher.tsx";
+import { LangSwitcher } from "./ui/LangSwitcher";
 
 export { LangSwitcher };

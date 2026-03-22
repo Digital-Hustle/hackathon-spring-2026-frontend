@@ -1,30 +1,23 @@
-import { Database, Plus } from "lucide-react";
+import { Database, PanelLeftClose, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
-import {
-  SourceListItem,
-  useSourcesQuery,
-  useToggleSourceMutation,
-  useToggleAllSourcesMutation,
-} from "@/entities/Source";
+import { useTranslation } from "react-i18next";
+import { SourceListItem, useSourcesQuery } from "@/entities/Source";
 import { useInfiniteHistoryQuery } from "@/entities/WorkspaceMessage";
 import { SourceSearchInput, filterSources } from "@/features/search-sources";
-import { ToggleAllSourcesButton } from "@/features/toggle-source-context";
+import {
+  ToggleAllSourcesButton,
+  useToggleSourceMutation,
+  useToggleAllSourcesMutation,
+} from "@/features/toggle-source-context";
 import { AddSourceModal } from "@/features/upload-source";
 
 interface SourcesPanelProps {
   workspaceId: string;
-  updatedAt: string;
+  onToggleCollapse?: () => void;
 }
 
-function formatDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString("ru-RU", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-export function SourcesPanel({ workspaceId, updatedAt }: SourcesPanelProps) {
+export function SourcesPanel({ workspaceId, onToggleCollapse }: SourcesPanelProps) {
+  const { t } = useTranslation("workspace");
   const { data: sources = [] } = useSourcesQuery(workspaceId);
   const { data: historyData } = useInfiniteHistoryQuery(workspaceId);
   const messageCount = historyData?.pages[0]?.total ?? 0;
@@ -55,7 +48,7 @@ export function SourcesPanel({ workspaceId, updatedAt }: SourcesPanelProps) {
 
   return (
     <>
-      <aside className="border-border/50 bg-card/30 flex w-[240px] flex-shrink-0 flex-col border-r backdrop-blur-2xl">
+      <aside className="border-border/50 bg-card/30 flex h-full min-w-0 flex-col border-r backdrop-blur-2xl">
         <div className="border-border/50 relative overflow-hidden border-b p-4">
           <div className="from-primary/20 via-primary/6 pointer-events-none absolute inset-0 bg-gradient-to-br to-transparent" />
           <div className="relative flex items-center gap-2">
@@ -63,12 +56,22 @@ export function SourcesPanel({ workspaceId, updatedAt }: SourcesPanelProps) {
               <Database className="text-primary h-4 w-4" />
             </div>
             <div>
-              <span className="text-foreground/90 text-sm font-semibold">Источники</span>
+              <span className="text-foreground/90 text-sm font-semibold">
+                {t("sources")}
+              </span>
               <p className="text-muted-foreground/50 text-[10px]">
-                {selectedCount} из {sources.length} активны
+                {t("activeCount", { selected: selectedCount, total: sources.length })}
               </p>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            className="text-muted-foreground hover:bg-muted hover:text-foreground shrink-0 rounded-full p-1.5 transition-colors"
+            aria-label={t("hideSourcesPanel")}
+          >
+            <PanelLeftClose className="h-4 w-4" />
+          </button>
         </div>
 
         <SourceSearchInput
@@ -86,7 +89,7 @@ export function SourcesPanel({ workspaceId, updatedAt }: SourcesPanelProps) {
         <div className="hide-scrollbar flex-1 space-y-2 overflow-auto px-3 py-3">
           {filtered.length === 0 && (
             <div className="text-muted-foreground/40 py-8 text-center text-xs">
-              {searchQuery ? "Ничего не найдено" : "Источников пока нет"}
+              {searchQuery ? t("nothingFound") : t("noSourcesYet")}
             </div>
           )}
           {filtered.map((source) => (
@@ -98,16 +101,10 @@ export function SourcesPanel({ workspaceId, updatedAt }: SourcesPanelProps) {
           ))}
         </div>
 
-        <div className="border-border/50 space-y-2 border-t px-3 py-2.5">
+        <div className="border-border/50 border-t px-3 py-2.5">
           <div className="flex items-center justify-between text-[10px]">
-            <span className="text-muted-foreground/40">Сообщений</span>
+            <span className="text-muted-foreground/40">{t("messages")}</span>
             <span className="text-muted-foreground font-medium">{messageCount}</span>
-          </div>
-          <div className="flex items-center justify-between text-[10px]">
-            <span className="text-muted-foreground/40">Изменён</span>
-            <span className="text-muted-foreground font-medium">
-              {formatDate(updatedAt)}
-            </span>
           </div>
         </div>
 
@@ -117,7 +114,7 @@ export function SourcesPanel({ workspaceId, updatedAt }: SourcesPanelProps) {
             className="border-border/60 bg-muted/20 text-muted-foreground hover:border-primary/30 hover:bg-muted/30 hover:text-foreground flex w-full items-center justify-center gap-2 rounded-xl border border-dashed py-2.5 text-xs transition-all"
           >
             <Plus className="h-3.5 w-3.5" />
-            Добавить источник
+            {t("addSource")}
           </button>
         </div>
       </aside>

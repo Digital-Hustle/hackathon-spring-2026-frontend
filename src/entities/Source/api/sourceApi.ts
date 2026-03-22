@@ -1,24 +1,20 @@
-import { $api } from "@/shared/api/api";
-import type {
-  BulkUpdateSourceContextDto,
-  GetSourcesResponseDto,
-  UpdateSourceContextDto,
-  UploadSourceResponseDto,
-} from "./dto";
+import { $test } from "@/shared/api/api";
+import type { GetSourcesResponseDto, UploadSourceResponseDto } from "./dto";
+
+const BASE = "workspace/api/v1/workspaces";
 
 export const sourceApi = {
   getSources: (workspaceId: string) =>
-    $api.get<GetSourcesResponseDto>(`/workspaces/${workspaceId}/sources`),
+    $test.get<GetSourcesResponseDto>(`${BASE}/${workspaceId}/documents`),
 
   uploadSource: (workspaceId: string, formData: FormData) =>
-    $api.post<UploadSourceResponseDto>(`/workspaces/${workspaceId}/sources`, formData),
+    $test.post<UploadSourceResponseDto>(`${BASE}/${workspaceId}/documents`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    }),
 
-  updateSourceContext: (
+  toggleDocumentActivity: (
     workspaceId: string,
-    sourceId: string,
-    data: UpdateSourceContextDto,
-  ) => $api.patch(`/workspaces/${workspaceId}/sources/${sourceId}`, data),
-
-  bulkUpdateSourceContext: (workspaceId: string, data: BulkUpdateSourceContextDto) =>
-    $api.patch(`/workspaces/${workspaceId}/sources/bulk`, data),
+    documentId: string,
+    data: { isActive: boolean },
+  ) => $test.patch(`${BASE}/${workspaceId}/documents/${documentId}`, data),
 };

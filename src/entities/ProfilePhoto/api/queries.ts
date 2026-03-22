@@ -1,5 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createProfilePhoto, getProfilePhoto, updateProfilePhoto } from "./api";
+import { useQuery } from "@tanstack/react-query";
+import { getProfilePhoto } from "./api";
 
 export const profilePhotoKeys = {
   all: ["profile-photo"] as const,
@@ -23,31 +23,3 @@ export const useProfilePhotoQuery = (profileId: string, enabled = true) =>
       return failureCount < 3;
     },
   });
-
-export const useUploadPhotoMutation = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ profileId, file }: { profileId: string; file: File }) =>
-      createProfilePhoto(profileId, file),
-    onSuccess: (_data, { profileId }) => {
-      queryClient.invalidateQueries({
-        queryKey: profilePhotoKeys.byId(profileId),
-      });
-    },
-  });
-};
-
-export const useUpdatePhotoMutation = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ profileId, file }: { profileId: string; file: File }) =>
-      updateProfilePhoto(profileId, file),
-    onSuccess: (_data, { profileId }) => {
-      queryClient.invalidateQueries({
-        queryKey: profilePhotoKeys.byId(profileId),
-      });
-    },
-  });
-};

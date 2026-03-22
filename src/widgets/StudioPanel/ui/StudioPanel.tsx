@@ -1,19 +1,21 @@
-import { ChevronLeft, Plus, StickyNote, Zap } from "lucide-react";
+import { ChevronLeft, PanelRightClose, Plus, StickyNote, Zap } from "lucide-react";
 import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { NoteListItem, useWorkspaceNotesQuery } from "@/entities/WorkspaceNote";
+import { WorkspaceNoteEditor } from "@/features/edit-workspace-note";
 import {
-  NoteListItem,
-  useWorkspaceNotesQuery,
   useCreateNoteMutation,
   useDeleteNoteMutation,
-} from "@/entities/WorkspaceNote";
-import { WorkspaceNoteEditor } from "@/features/edit-workspace-note";
+} from "@/features/manage-workspace-notes";
 import { StudioToolsGrid } from "./StudioToolsGrid";
 
 interface StudioPanelProps {
   workspaceId: string;
+  onToggleCollapse?: () => void;
 }
 
-export function StudioPanel({ workspaceId }: StudioPanelProps) {
+export function StudioPanel({ workspaceId, onToggleCollapse }: StudioPanelProps) {
+  const { t } = useTranslation("workspace");
   const { data: notes = [] } = useWorkspaceNotesQuery(workspaceId);
   const createNote = useCreateNoteMutation(workspaceId);
   const deleteNote = useDeleteNoteMutation(workspaceId);
@@ -43,7 +45,7 @@ export function StudioPanel({ workspaceId }: StudioPanelProps) {
   );
 
   return (
-    <aside className="border-border/50 bg-card/30 flex w-[340px] flex-shrink-0 flex-col border-l backdrop-blur-2xl">
+    <aside className="border-border/50 bg-card/30 flex h-full min-w-0 flex-col border-l backdrop-blur-2xl">
       <div className="border-border/50 relative overflow-hidden border-b p-4">
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-yellow-500/20 via-yellow-500/6 to-transparent" />
         <div className="relative flex items-center gap-2">
@@ -51,12 +53,18 @@ export function StudioPanel({ workspaceId }: StudioPanelProps) {
             <Zap className="h-4 w-4 text-yellow-400" />
           </div>
           <div>
-            <span className="text-foreground/90 text-sm font-bold">Студия</span>
-            <p className="text-muted-foreground/50 text-[10px]">
-              Инструменты для контента
-            </p>
+            <span className="text-foreground/90 text-sm font-bold">{t("studio")}</span>
+            <p className="text-muted-foreground/50 text-[10px]">{t("contentTools")}</p>
           </div>
         </div>
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          className="text-muted-foreground hover:bg-muted hover:text-foreground shrink-0 rounded-full p-1.5 transition-colors"
+          aria-label={t("hideStudioPanel")}
+        >
+          <PanelRightClose className="h-4 w-4" />
+        </button>
       </div>
 
       <div className="hide-scrollbar flex-1 overflow-auto">
@@ -92,7 +100,7 @@ export function StudioPanel({ workspaceId }: StudioPanelProps) {
                 <div className="flex items-center gap-2">
                   <StickyNote className="text-muted-foreground/50 h-3.5 w-3.5" />
                   <span className="text-muted-foreground text-xs font-semibold">
-                    Заметки
+                    {t("notes")}
                   </span>
                   <span className="bg-muted text-muted-foreground rounded-full px-1.5 py-0.5 text-[10px]">
                     {notes.length}
@@ -110,7 +118,7 @@ export function StudioPanel({ workspaceId }: StudioPanelProps) {
               <div className="space-y-1.5">
                 {notes.length === 0 && (
                   <p className="text-muted-foreground/30 py-4 text-center text-[11px]">
-                    Заметок пока нет
+                    {t("noNotesYet")}
                   </p>
                 )}
                 {notes.map((note) => (

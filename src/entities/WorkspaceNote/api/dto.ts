@@ -1,27 +1,18 @@
 import type { JSONContent } from "@tiptap/react";
 
-export interface WorkspaceNoteDto {
+export interface NoteDto {
   id: string;
-  workspace_id: string;
-  content_json: JSONContent;
-  updated_at: string;
+  workspaceId: string;
+  title: string;
+  contentJson: JSONContent;
 }
 
-export interface GetWorkspaceNotesResponseDto {
-  items: WorkspaceNoteDto[];
+export interface CreateNoteRequestDto {
+  title: string;
+  contentJson: JSONContent;
 }
 
-export interface GetWorkspaceNoteResponseDto {
-  id: string;
-  workspace_id: string;
-  content_json: JSONContent;
-  updated_at: string;
-}
-
-export interface CreateWorkspaceNoteRequestDto {
-  content_json: JSONContent;
-}
-
-export interface UpdateWorkspaceNoteRequestDto {
-  content_json: JSONContent;
+export interface UpdateNoteRequestDto {
+  title: string;
+  contentJson: JSONContent;
 }

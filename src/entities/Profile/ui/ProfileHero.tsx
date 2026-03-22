@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import Badge from "@/shared/ui/Badge/Badge";
 import { ProfileAvatar } from "./ProfileAvatar";
 import type { Profile } from "../model/types/profile";
@@ -12,9 +13,11 @@ type ProfileHeroProps = {
 };
 
 export function ProfileHero(props: ProfileHeroProps) {
-  const { profile, photoUrl, avatarAction, tags = [], label = "Профиль" } = props;
+  const { t } = useTranslation("profile");
+  const { profile, photoUrl, avatarAction, tags = [], label: labelProp } = props;
+  const label = labelProp ?? t("profile");
 
-  const fullName = `${profile.name} ${profile.surname}`.trim() || "Без имени";
+  const fullName = `${profile.name} ${profile.surname}`.trim() || t("noName");
 
   return (
     <section className="border-border/70 bg-card overflow-hidden rounded-[32px] border">
@@ -30,7 +33,7 @@ export function ProfileHero(props: ProfileHeroProps) {
             />
 
             <div className="min-w-0 pt-1">
-              <p className="text-primary-foreground/80 text-sm">Мой профиль</p>
+              <p className="text-primary-foreground/80 text-sm">{t("myProfile")}</p>
               <h1 className="mt-1 truncate text-2xl font-semibold sm:text-3xl">
                 {fullName}
               </h1>

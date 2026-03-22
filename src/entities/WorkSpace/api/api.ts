@@ -1,20 +1,22 @@
-import { $api } from "@/shared/api/api";
-import type { PaginationParams } from "@/shared/types/pagination";
+import { $test } from "@/shared/api/api";
 import type {
   CreateWorkspaceResponseDto,
-  GetWorkspaceResponseDto,
   GetWorkspacesResponseDto,
+  WorkspaceDto,
   UpdateWorkspaceRequestDto,
+  WorkspaceListQueryParams,
 } from "./dto";
 
+const BASE = "workspace/api/v1/workspaces";
+
 export const workspaceApi = {
-  getWorkspaces: (params?: PaginationParams) =>
-    $api.get<GetWorkspacesResponseDto>("/workspaces", { params }),
+  getWorkspaces: (params?: WorkspaceListQueryParams) =>
+    $test.get<GetWorkspacesResponseDto>(BASE, { params }),
 
-  getWorkspace: (id: string) => $api.get<GetWorkspaceResponseDto>(`/workspaces/${id}`),
+  getWorkspace: (id: string) => $test.get<WorkspaceDto>(`${BASE}/${id}`),
 
-  createWorkspace: () => $api.post<CreateWorkspaceResponseDto>("/workspaces"),
+  createWorkspace: () => $test.post<CreateWorkspaceResponseDto>(BASE),
 
   updateWorkspace: (id: string, data: UpdateWorkspaceRequestDto) =>
-    $api.patch<GetWorkspaceResponseDto>(`/workspaces/${id}`, data),
+    $test.patch<CreateWorkspaceResponseDto>(`${BASE}/${id}`, data),
 };

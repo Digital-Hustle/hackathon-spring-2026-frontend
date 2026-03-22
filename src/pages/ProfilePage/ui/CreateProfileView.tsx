@@ -8,14 +8,17 @@ import {
   type ChangeEvent,
 } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
-import { ProfileAvatar, useCreateProfileMutation } from "@/entities/Profile";
-import { useUploadPhotoMutation, validatePhotoFile } from "@/entities/ProfilePhoto";
+import { ProfileAvatar } from "@/entities/Profile";
+import { validatePhotoFile } from "@/entities/ProfilePhoto";
 import {
   EditableProfileCard,
   mapFormValuesToCreatePayload,
+  useCreateProfileMutation,
   type EditableProfileFormValues,
 } from "@/features/EditableProfileCard";
+import { useUploadPhotoMutation } from "@/features/ProfilePhotoUpload";
 import { ContentContainer } from "@/shared/ui/ContentContainer/ContentContainer";
 
 type CreateProfileViewProps = {
@@ -29,6 +32,7 @@ const EMPTY_DEFAULTS: EditableProfileFormValues = {
 };
 
 export function CreateProfileView({ profileId }: CreateProfileViewProps) {
+  const { t } = useTranslation("profile");
   const [pendingFile, setPendingFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -92,7 +96,7 @@ export function CreateProfileView({ profileId }: CreateProfileViewProps) {
         }
       }
     } catch {
-      setServerError("Не удалось создать профиль. Попробуйте ещё раз.");
+      setServerError(t("createProfileError"));
     }
   });
 
@@ -111,7 +115,7 @@ export function CreateProfileView({ profileId }: CreateProfileViewProps) {
             <div className="relative">
               <ProfileAvatar
                 src={previewUrl}
-                fullName="Новый профиль"
+                fullName={t("newProfile")}
                 variant="card"
               />
               <div className="absolute inset-0 flex items-center justify-center rounded-[30px] bg-black/20 opacity-0 transition group-hover:opacity-100">
@@ -119,9 +123,9 @@ export function CreateProfileView({ profileId }: CreateProfileViewProps) {
               </div>
             </div>
             <div className="text-left">
-              <p className="text-sm font-medium">Фото профиля</p>
+              <p className="text-sm font-medium">{t("profilePhoto")}</p>
               <p className="text-muted-foreground text-xs">
-                {pendingFile ? pendingFile.name : "Нажмите, чтобы загрузить"}
+                {pendingFile ? pendingFile.name : t("clickToUpload")}
               </p>
             </div>
           </button>

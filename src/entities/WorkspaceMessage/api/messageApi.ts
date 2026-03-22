@@ -1,20 +1,12 @@
-import { $api } from "@/shared/api/api";
-import type { PaginationParams } from "@/shared/types/pagination";
-import type {
-  GetWorkspaceHistoryResponseDto,
-  SendWorkspaceRequestDto,
-  SendWorkspaceRequestResponseDto,
-} from "./dto";
+import { $test } from "@/shared/api/api";
+import type { GetMessagesResponseDto, SendMessageRequestDto } from "./dto";
+
+const BASE = "workspace/api/v1/workspaces";
 
 export const messageApi = {
-  getHistory: (workspaceId: string, params?: PaginationParams) =>
-    $api.get<GetWorkspaceHistoryResponseDto>(`/workspaces/${workspaceId}/history`, {
-      params,
-    }),
+  getMessages: (workspaceId: string, params?: { page?: number; size?: number }) =>
+    $test.get<GetMessagesResponseDto>(`${BASE}/${workspaceId}/chat`, { params }),
 
-  sendRequest: (workspaceId: string, data: SendWorkspaceRequestDto) =>
-    $api.post<SendWorkspaceRequestResponseDto>(
-      `/workspaces/${workspaceId}/requests`,
-      data,
-    ),
+  sendMessage: (workspaceId: string, data: SendMessageRequestDto) =>
+    $test.post(`${BASE}/${workspaceId}/chat`, data),
 };

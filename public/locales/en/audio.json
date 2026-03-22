@@ -1,0 +1,10 @@
+{
+  "audioInterview": "Audio Interview",
+  "regenerateFromNewFiles": "Regenerate from new files",
+  "selectSources": "Select sources in the workspace",
+  "createAudioInterview": "Create audio interview",
+  "createAudioDescription": "An audio version of your research in interview format will be generated based on the selected sources.",
+  "generate": "Generate",
+  "pause": "Pause",
+  "play": "Play"
+}

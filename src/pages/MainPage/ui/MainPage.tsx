@@ -1,13 +1,15 @@
 import { LayoutGrid, List, Plus, Search } from "lucide-react";
 import { memo, useCallback, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import {
   WorkSpaceList,
   WorkSpaceView,
   useInfiniteWorkspacesQuery,
-  useCreateWorkspaceMutation,
 } from "@/entities/WorkSpace";
+import { useCreateWorkspaceMutation } from "@/features/create-workspace";
+import { useToggleFavoriteMutation } from "@/features/toggle-workspace-favorite";
 import { getRouteWorkspace } from "@/shared/const/router";
 import { useIntersectionObserver } from "@/shared/hooks/useIntersectionObserver";
 import { Button } from "@/shared/ui/Button/Button";
@@ -19,13 +21,14 @@ import type { TabsItem } from "@/shared/ui/Tabs/Tabs";
 
 type DashboardTab = "all" | "favorites";
 
-const dashboardTabs: TabsItem<DashboardTab>[] = [
-  { value: "all", label: "Все" },
-  { value: "favorites", label: "Избранное" },
-];
-
 const MainPage = () => {
+  const { t } = useTranslation("main");
   const navigate = useNavigate();
+
+  const dashboardTabs: TabsItem<DashboardTab>[] = [
+    { value: "all", label: t("all") },
+    { value: "favorites", label: t("favorites") },
+  ];
 
   const [tab, setTab] = useState<DashboardTab>("all");
   const [view, setView] = useState<WorkSpaceView>(WorkSpaceView.BLOCK);
@@ -35,12 +38,26 @@ const MainPage = () => {
     useInfiniteWorkspacesQuery();
 
   const createWorkspace = useCreateWorkspaceMutation();
+  const toggleFavorite = useToggleFavoriteMutation();
 
-  const workspaces = useMemo(() => data?.pages.flatMap((p) => p.items) ?? [], [data]);
+  const workspaces = useMemo(() => {
+    const all = data?.pages.flatMap((p) => p.items ?? []) ?? [];
+    const seen = new Set<string>();
+    return all.filter((w) => {
+      if (seen.has(w.id)) return false;
+      seen.add(w.id);
+      return true;
+    });
+  }, [data]);
 
-  const handleToggleFavorite = useCallback((_id: string) => {
-    // TODO: mutation для toggle favorite
-  }, []);
+  const handleToggleFavorite = useCallback(
+    (id: string) => {
+      const ws = workspaces.find((w) => w.id === id);
+      if (!ws) return;
+      toggleFavorite.mutate({ id, isFavourite: !ws.isFavourite });
+    },
+    [workspaces, toggleFavorite],
+  );
 
   const handleCreate = () => {
     createWorkspace.mutate(undefined, {
@@ -54,7 +71,7 @@ const MainPage = () => {
     let result = workspaces;
 
     if (tab === "favorites") {
-      result = result.filter((w) => w.favorite);
+      result = result.filter((w) => w.isFavourite);
     }
 
     if (searchQuery.trim()) {
@@ -62,7 +79,7 @@ const MainPage = () => {
       result = result.filter(
         (w) =>
           w.title.toLowerCase().includes(q) ||
-          w.tags.some((t) => t.toLowerCase().includes(q)),
+          (w.tag?.toLowerCase().includes(q) ?? false),
       );
     }
 
@@ -82,9 +99,11 @@ const MainPage = () => {
       <div className="mb-8 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
-            Рабочие пространства
+            {t("workspaces")}
           </h1>
-          <p className="text-muted-foreground mt-1 text-sm">Ваши проекты и заметки</p>
+          <p className="text-muted-foreground mt-1 text-sm">
+            {t("workspacesDescription")}
+          </p>
         </div>
 
         <Button
@@ -93,7 +112,7 @@ const MainPage = () => {
           loading={createWorkspace.isPending}
           leftIcon={<Plus className="h-5 w-5" />}
         >
-          Создать
+          {t("create")}
         </Button>
       </div>
 
@@ -109,7 +128,7 @@ const MainPage = () => {
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Поиск пространств..."
+            placeholder={t("searchPlaceholder")}
             leftIcon={<Search className="h-4 w-4" />}
             className="w-72 sm:w-96"
           />
@@ -120,7 +139,7 @@ const MainPage = () => {
             variant={view === WorkSpaceView.BLOCK ? "secondary" : "ghost"}
             size="icon-sm"
             onClick={() => setView(WorkSpaceView.BLOCK)}
-            aria-label="Сетка"
+            aria-label={t("gridView")}
           >
             <LayoutGrid className="h-4 w-4" />
           </Button>
@@ -128,7 +147,7 @@ const MainPage = () => {
             variant={view === WorkSpaceView.ROW ? "secondary" : "ghost"}
             size="icon-sm"
             onClick={() => setView(WorkSpaceView.ROW)}
-            aria-label="Список"
+            aria-label={t("listView")}
           >
             <List className="h-4 w-4" />
           </Button>

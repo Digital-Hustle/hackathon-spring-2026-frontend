@@ -5,11 +5,6 @@ export type {
 
 export { getProfilePhoto, createProfilePhoto, updateProfilePhoto } from "./api/api";
 
-export {
-  profilePhotoKeys,
-  useProfilePhotoQuery,
-  useUploadPhotoMutation,
-  useUpdatePhotoMutation,
-} from "./api/queries";
+export { profilePhotoKeys, useProfilePhotoQuery } from "./api/queries";
 
 export { validatePhotoFile } from "./lib/validatePhotoFile";

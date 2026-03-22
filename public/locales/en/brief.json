@@ -1,0 +1,8 @@
+{
+  "reports": "Reports",
+  "regenerateFromNewFiles": "Regenerate from new files",
+  "selectSources": "Select sources in the workspace",
+  "createReport": "Create report",
+  "createReportDescription": "A text report will be generated based on the selected sources from your research.",
+  "generate": "Generate"
+}

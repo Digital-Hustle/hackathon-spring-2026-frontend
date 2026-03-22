@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
-import {
-  useCreateProfileMutation,
-  useUpdateProfileMutation,
-  type Profile,
-} from "@/entities/Profile";
+import type { Profile } from "@/entities/Profile";
+
+import { useCreateProfileMutation, useUpdateProfileMutation } from "../../api/mutations";
 
 import {
   mapFormValuesToCreatePayload,

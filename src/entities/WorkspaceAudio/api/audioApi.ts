@@ -1,20 +1,12 @@
-import { $api } from "@/shared/api/api";
-import type {
-  CreateWorkspaceAudioRequestDto,
-  CreateWorkspaceAudioResponseDto,
-  GetWorkspaceAudioResponseDto,
-} from "./dto";
+import { $testaudio } from "@/shared/api/api";
+import type { AudioResponseDto, CreateAudioRequestDto } from "./dto";
+
+const BASE = "workspace-processor/api/v1/audio";
 
 export const audioApi = {
   getAudio: (workspaceId: string) =>
-    $api.get<GetWorkspaceAudioResponseDto>(`/workspaces/${workspaceId}/audio`),
+    $testaudio.get<AudioResponseDto>(`${BASE}/${workspaceId}`),
 
-  createAudio: (workspaceId: string, data: CreateWorkspaceAudioRequestDto) =>
-    $api.post<CreateWorkspaceAudioResponseDto>(`/workspaces/${workspaceId}/audio`, data),
-
-  regenerateAudio: (workspaceId: string, data: CreateWorkspaceAudioRequestDto) =>
-    $api.post<CreateWorkspaceAudioResponseDto>(
-      `/workspaces/${workspaceId}/audio/regenerate`,
-      data,
-    ),
+  createAudio: (data: CreateAudioRequestDto) =>
+    $testaudio.post<AudioResponseDto>(BASE, data),
 };

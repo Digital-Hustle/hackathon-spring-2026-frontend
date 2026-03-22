@@ -6,17 +6,17 @@ import { getRouteAuth, getRouteMain } from "@/shared/const/router";
 import { StatusPage } from "@/widgets/StatusPage";
 
 const NotFoundPage = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("notFound");
   const isAuth = Boolean(useUserStore((s) => s.authData));
 
   return (
     <StatusPage
       code="404"
-      title={t("Страница не найдена")}
-      description={t("Похоже, такой страницы не существует или она была перемещена.")}
+      title={t("pageNotFound")}
+      description={t("pageNotFoundDescription")}
       Icon={SearchX}
       action={{
-        label: t("Вернуться на главную"),
+        label: t("backToMain"),
         to: isAuth ? getRouteMain() : getRouteAuth(),
       }}
     />

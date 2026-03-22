@@ -1,43 +1,43 @@
-import {
-  useInfiniteQuery,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { type InfiniteData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import type { PaginatedResponse } from "@/shared/types/pagination";
 import { workspaceApi } from "./api";
-import { MOCK_WORKSPACE, getMockWorkspacesPage } from "../model/mocks/workspaceMocks";
-import type { UpdateWorkspaceRequestDto } from "./dto";
-import type { WorkSpaceSize } from "../model/consts/workSpace";
+import { mapWorkspaceDto, mapWorkspacesFromDto } from "../lib/mappers";
+import type { WorkspacesPageDto } from "./dto";
 import type { Workspace } from "../model/types/workSpace";
 
 const WORKSPACES_PAGE_SIZE = 6;
 
-const workspaceKeys = {
+export const workspaceKeys = {
   all: ["workspace"] as const,
   list: () => [...workspaceKeys.all, "list"] as const,
   detail: (id: string) => [...workspaceKeys.all, id] as const,
 };
 
-function mapWorkspaceDto(dto: {
-  id: string;
-  title: string;
-  emoji: string;
-  created_at: string;
-  updated_at: string;
-  favorite: boolean;
-  size_type: string;
-  tags: string[];
-}): Workspace {
+export const infiniteListKey = [...workspaceKeys.list(), "infinite"];
+
+export type InfiniteWorkspaces = InfiniteData<PaginatedResponse<Workspace>>;
+
+function mapSpringPageToPaginated(page: WorkspacesPageDto): PaginatedResponse<Workspace> {
   return {
-    id: dto.id,
-    title: dto.title,
-    emoji: dto.emoji,
-    createdAt: dto.created_at,
-    updatedAt: dto.updated_at,
-    favorite: dto.favorite,
-    sizeType: dto.size_type as WorkSpaceSize,
-    tags: dto.tags,
+    items: mapWorkspacesFromDto(page.content),
+    total: page.totalElements,
+    page: page.number + 1,
+    limit: page.size,
+  };
+}
+
+export function updateWorkspaceInPages(
+  old: InfiniteWorkspaces | undefined,
+  id: string,
+  updater: (ws: Workspace) => Workspace,
+): InfiniteWorkspaces | undefined {
+  if (!old) return old;
+  return {
+    ...old,
+    pages: old.pages.map((page) => ({
+      ...page,
+      items: page.items.map((ws) => (ws.id === id ? updater(ws) : ws)),
+    })),
   };
 }
 
@@ -46,7 +46,7 @@ export function useWorkspacesQuery() {
     queryKey: workspaceKeys.list(),
     queryFn: async (): Promise<Workspace[]> => {
       const { data } = await workspaceApi.getWorkspaces();
-      return data.items.map(mapWorkspaceDto);
+      return mapWorkspacesFromDto(data.workspacesPage.content);
     },
     retry: false,
   });
@@ -54,22 +54,13 @@ export function useWorkspacesQuery() {
 
 export function useInfiniteWorkspacesQuery() {
   return useInfiniteQuery({
-    queryKey: [...workspaceKeys.list(), "infinite"],
+    queryKey: infiniteListKey,
     queryFn: async ({ pageParam }): Promise<PaginatedResponse<Workspace>> => {
-      try {
-        const { data } = await workspaceApi.getWorkspaces({
-          page: pageParam,
-          limit: WORKSPACES_PAGE_SIZE,
-        });
-        return {
-          items: data.items.map(mapWorkspaceDto),
-          total: data.total,
-          page: data.page,
-          limit: data.limit,
-        };
-      } catch {
-        return getMockWorkspacesPage(pageParam, WORKSPACES_PAGE_SIZE);
-      }
+      const { data } = await workspaceApi.getWorkspaces({
+        page: pageParam - 1,
+        size: WORKSPACES_PAGE_SIZE,
+      });
+      return mapSpringPageToPaginated(data.workspacesPage);
     },
     initialPageParam: 1,
     getNextPageParam: (lastPage) =>
@@ -85,58 +76,6 @@ export function useWorkspaceQuery(id: string) {
       return mapWorkspaceDto(data);
     },
     enabled: !!id,
-    initialData: MOCK_WORKSPACE,
-    initialDataUpdatedAt: 0,
     retry: false,
-  });
-}
-
-export function useCreateWorkspaceMutation() {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (): Promise<Workspace> => {
-      const { data } = await workspaceApi.createWorkspace();
-      return mapWorkspaceDto(data);
-    },
-    onSuccess: (workspace) => {
-      qc.setQueryData<Workspace>(workspaceKeys.detail(workspace.id), workspace);
-      qc.invalidateQueries({ queryKey: workspaceKeys.list() });
-    },
-  });
-}
-
-export function useUpdateWorkspaceMutation(id: string) {
-  const qc = useQueryClient();
-
-  return useMutation({
-    mutationFn: (data: UpdateWorkspaceRequestDto) =>
-      workspaceApi.updateWorkspace(id, data),
-    onMutate: async (data) => {
-      await qc.cancelQueries({ queryKey: workspaceKeys.detail(id) });
-
-      const previous = qc.getQueryData<Workspace>(workspaceKeys.detail(id));
-
-      qc.setQueryData<Workspace>(workspaceKeys.detail(id), (old) =>
-        old
-          ? {
-              ...old,
-              ...(data.title !== undefined && { title: data.title }),
-              ...(data.emoji !== undefined && { emoji: data.emoji }),
-              updatedAt: new Date().toISOString(),
-            }
-          : old,
-      );
-
-      return { previous };
-    },
-    onError: (_err, _vars, context) => {
-      if (context?.previous) {
-        qc.setQueryData(workspaceKeys.detail(id), context.previous);
-      }
-    },
-    onSettled: () => {
-      qc.invalidateQueries({ queryKey: workspaceKeys.list() });
-    },
   });
 }

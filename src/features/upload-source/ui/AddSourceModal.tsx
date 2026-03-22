@@ -1,6 +1,6 @@
-import { Upload } from "lucide-react";
+import { AlertCircle, Upload } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
-import { useUploadSourceMutation } from "@/entities/Source";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/Button/Button";
 import {
   Dialog,
@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/shared/ui/Dialog/Dialog";
+import { useUploadSourceMutation } from "../api/mutations";
 
 interface AddSourceModalProps {
   workspaceId: string;
@@ -17,21 +18,71 @@ interface AddSourceModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const ALLOWED_EXTENSIONS = new Set(["pdf", "doc", "docx", "txt"]);
+const MAX_FILE_SIZE_MB = 50;
+const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+
+function validateFile(file: File): string | null {
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+
+  if (!ALLOWED_EXTENSIONS.has(ext)) {
+    return `Неподдерживаемый формат «.${ext}». Допустимые: PDF, DOC, DOCX, TXT.`;
+  }
+
+  if (file.size > MAX_FILE_SIZE_BYTES) {
+    return `Файл слишком большой (${(file.size / (1024 * 1024)).toFixed(1)} МБ). Максимум ${MAX_FILE_SIZE_MB} МБ.`;
+  }
+
+  if (file.size === 0) {
+    return "Файл пустой. Выберите другой файл.";
+  }
+
+  return null;
+}
+
 export function AddSourceModal({ workspaceId, open, onOpenChange }: AddSourceModalProps) {
+  const { t } = useTranslation("workspace");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const uploadMutation = useUploadSourceMutation(workspaceId);
 
   const handleFileSelect = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) setSelectedFile(file);
+    if (!file) return;
+
+    const error = validateFile(file);
+    if (error) {
+      setValidationError(error);
+      setSelectedFile(null);
+      return;
+    }
+
+    setValidationError(null);
+    setSelectedFile(file);
   }, []);
 
-  const handleClose = useCallback(() => {
-    onOpenChange(false);
+  const resetState = useCallback(() => {
     setSelectedFile(null);
-  }, [onOpenChange]);
+    setValidationError(null);
+    uploadMutation.reset();
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  }, [uploadMutation]);
+
+  const handleOpenChange = useCallback(
+    (next: boolean) => {
+      if (!next) resetState();
+      onOpenChange(next);
+    },
+    [onOpenChange, resetState],
+  );
+
+  const handleClose = useCallback(() => {
+    handleOpenChange(false);
+  }, [handleOpenChange]);
 
   const handleSubmit = useCallback(() => {
     if (!selectedFile) return;
@@ -39,30 +90,25 @@ export function AddSourceModal({ workspaceId, open, onOpenChange }: AddSourceMod
     const formData = new FormData();
     formData.append("file", selectedFile);
 
-    const ext = selectedFile.name.split(".").pop()?.toLowerCase() ?? "";
-    const typeMap: Record<string, string> = {
-      pdf: "pdf",
-      doc: "doc",
-      docx: "docx",
-      txt: "txt",
-    };
-    formData.append("type", typeMap[ext] ?? "pdf");
-
     uploadMutation.mutate(formData, {
       onSuccess: () => handleClose(),
     });
   }, [selectedFile, uploadMutation, handleClose]);
 
+  const hasError = validationError || uploadMutation.isError;
+  const errorMessage =
+    validationError ?? (uploadMutation.isError ? t("uploadError") : null);
+
   return (
     <Dialog
       open={open}
-      onOpenChange={onOpenChange}
+      onOpenChange={handleOpenChange}
     >
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Добавить источник</DialogTitle>
+          <DialogTitle>{t("addSource")}</DialogTitle>
           <DialogDescription>
-            Загрузите файл для анализа (PDF, DOC, DOCX, TXT)
+            {t("uploadDescription", { maxSize: MAX_FILE_SIZE_MB })}
           </DialogDescription>
         </DialogHeader>
 
@@ -83,9 +129,16 @@ export function AddSourceModal({ workspaceId, open, onOpenChange }: AddSourceMod
           >
             <Upload className="text-muted-foreground/50 h-8 w-8" />
             <span className="text-xs">
-              {selectedFile ? selectedFile.name : "Нажмите для выбора файла"}
+              {selectedFile ? selectedFile.name : t("clickToSelectFile")}
             </span>
           </button>
+
+          {hasError && errorMessage && (
+            <div className="bg-destructive/10 mt-3 flex items-start gap-2 rounded-lg px-3 py-2">
+              <AlertCircle className="text-destructive mt-0.5 h-4 w-4 shrink-0" />
+              <p className="text-destructive text-xs">{errorMessage}</p>
+            </div>
+          )}
         </div>
 
         <DialogFooter>
@@ -94,15 +147,15 @@ export function AddSourceModal({ workspaceId, open, onOpenChange }: AddSourceMod
             size="sm"
             onClick={handleClose}
           >
-            Отмена
+            {t("cancel")}
           </Button>
           <Button
             size="sm"
             onClick={handleSubmit}
-            disabled={uploadMutation.isPending || !selectedFile}
+            disabled={uploadMutation.isPending || !selectedFile || !!validationError}
             loading={uploadMutation.isPending}
           >
-            Добавить
+            {t("add")}
           </Button>
         </DialogFooter>
       </DialogContent>

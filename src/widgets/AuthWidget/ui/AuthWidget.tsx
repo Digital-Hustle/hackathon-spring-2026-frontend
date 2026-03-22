@@ -1,19 +1,22 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { LoginForm } from "@/features/AuthByUsername";
 import { RegisterForm } from "@/features/RegisterUserByUsername";
-import { Tabs, type TabsItem } from "@/shared/ui/Tabs/Tabs.tsx";
-import type { AuthView } from "@/widgets/AuthWidget/model/types/authView.ts";
+import { Tabs, type TabsItem } from "@/shared/ui/Tabs/Tabs";
+import type { AuthView } from "@/widgets/AuthWidget/model/types/authView";
 import { AuthHero } from "./AuthHero";
 import { AuthMobileHeader } from "./AuthMobileHeader";
 
-const authTabItems: TabsItem<AuthView>[] = [
-  { value: "login", label: "Вход" },
-  { value: "register", label: "Регистрация" },
-];
-
 export function AuthWidget() {
+  const { t } = useTranslation("auth");
   const [activeView, setActiveView] = useState<AuthView>("register");
+
+  const authTabItems: TabsItem<AuthView>[] = [
+    { value: "login", label: t("login") },
+    { value: "register", label: t("register") },
+  ];
+
   const isLogin = activeView === "login";
 
   return (

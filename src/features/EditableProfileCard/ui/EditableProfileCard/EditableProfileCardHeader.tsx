@@ -1,4 +1,5 @@
 import { Check, PencilLine, Plus, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/shared/ui/Button/Button";
 
 type EditableProfileCardHeaderProps = {
@@ -11,6 +12,7 @@ type EditableProfileCardHeaderProps = {
 };
 
 export function EditableProfileCardHeader(props: EditableProfileCardHeaderProps) {
+  const { t } = useTranslation("profile");
   const {
     isEditing,
     isCreateMode = false,
@@ -20,12 +22,12 @@ export function EditableProfileCardHeader(props: EditableProfileCardHeaderProps)
     onCancel,
   } = props;
 
-  const title = isCreateMode ? "Создание профиля" : "Настройки профиля";
+  const title = isCreateMode ? t("createProfile") : t("profileSettings");
   const subtitle = isCreateMode
-    ? "Заполните данные, чтобы создать профиль."
+    ? t("fillDataToCreate")
     : canEdit
-      ? "Нажмите «Редактировать профиль», чтобы изменить данные."
-      : "Просмотр профиля.";
+      ? t("clickEditToChange")
+      : t("viewProfile");
 
   return (
     <div className="border-border/60 flex flex-col gap-4 border-b px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
@@ -42,7 +44,7 @@ export function EditableProfileCardHeader(props: EditableProfileCardHeaderProps)
           disabled={isSubmitting}
         >
           <Plus className="mr-2 h-4 w-4" />
-          {isSubmitting ? "Создаём..." : "Создать профиль"}
+          {isSubmitting ? t("creating") : t("createProfileButton")}
         </Button>
       ) : canEdit && !isEditing ? (
         <Button
@@ -51,7 +53,7 @@ export function EditableProfileCardHeader(props: EditableProfileCardHeaderProps)
           onClick={onEdit}
         >
           <PencilLine className="mr-2 h-4 w-4" />
-          Редактировать профиль
+          {t("editProfile")}
         </Button>
       ) : canEdit && isEditing ? (
         <div className="flex flex-wrap gap-2">
@@ -63,7 +65,7 @@ export function EditableProfileCardHeader(props: EditableProfileCardHeaderProps)
             disabled={isSubmitting}
           >
             <X className="mr-2 h-4 w-4" />
-            Отмена
+            {t("cancel")}
           </Button>
 
           <Button
@@ -73,7 +75,7 @@ export function EditableProfileCardHeader(props: EditableProfileCardHeaderProps)
             disabled={isSubmitting}
           >
             <Check className="mr-2 h-4 w-4" />
-            {isSubmitting ? "Сохраняем..." : "Сохранить"}
+            {isSubmitting ? t("saving") : t("save")}
           </Button>
         </div>
       ) : null}

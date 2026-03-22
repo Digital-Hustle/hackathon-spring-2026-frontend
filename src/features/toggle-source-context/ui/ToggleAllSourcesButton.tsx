@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+
 interface ToggleAllSourcesButtonProps {
   selectedCount: number;
   totalCount: number;
@@ -11,10 +13,12 @@ export function ToggleAllSourcesButton({
   allSelected,
   onToggleAll,
 }: ToggleAllSourcesButtonProps) {
+  const { t } = useTranslation("workspace");
+
   return (
     <div className="border-border/50 flex items-center justify-between border-b px-4 py-2">
       <span className="text-muted-foreground/60 text-xs">
-        {selectedCount} из {totalCount} в контексте
+        {t("inContext", { selected: selectedCount, total: totalCount })}
       </span>
       <button
         onClick={() => onToggleAll(!allSelected)}
@@ -24,7 +28,7 @@ export function ToggleAllSourcesButton({
             : "text-muted-foreground/60 hover:text-muted-foreground"
         }`}
       >
-        {allSelected ? "Снять все" : "Выбрать все"}
+        {allSelected ? t("deselectAll") : t("selectAll")}
       </button>
     </div>
   );

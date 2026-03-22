@@ -1,5 +1,6 @@
 import { Copy, Sparkles } from "lucide-react";
 import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { WorkspaceMessage } from "../model/types/workspaceMessage";
 
 interface AssistantMessageProps {
@@ -7,6 +8,7 @@ interface AssistantMessageProps {
 }
 
 export function AssistantMessage({ message }: AssistantMessageProps) {
+  const { t } = useTranslation("workspace");
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(async () => {
@@ -38,7 +40,7 @@ export function AssistantMessage({ message }: AssistantMessageProps) {
               className="text-muted-foreground/50 hover:text-muted-foreground flex items-center gap-1 text-[10px] transition-colors"
             >
               <Copy className="h-3 w-3" />
-              {copied ? "Скопировано!" : "Копировать"}
+              {copied ? t("copied") : t("copy")}
             </button>
           </div>
         </div>

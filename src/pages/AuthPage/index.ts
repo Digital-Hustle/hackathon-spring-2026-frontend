@@ -1,3 +1,3 @@
-import { AuthPageAsync } from "./ui/AuthPage.async.tsx";
+import { AuthPageAsync } from "./ui/AuthPage.async";
 
 export { AuthPageAsync as AuthPage };

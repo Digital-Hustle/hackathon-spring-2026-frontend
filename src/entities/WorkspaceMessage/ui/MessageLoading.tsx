@@ -1,6 +1,8 @@
 import { Sparkles } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export function MessageLoading() {
+  const { t } = useTranslation("workspace");
   return (
     <div className="flex items-start gap-3">
       <div className="bg-brand-gradient mt-1 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-xl shadow-sm">
@@ -17,7 +19,7 @@ export function MessageLoading() {
           ))}
         </div>
         <span className="text-muted-foreground/60 ml-1 text-xs">
-          Анализирую источники...
+          {t("analyzingSources")}
         </span>
       </div>
     </div>

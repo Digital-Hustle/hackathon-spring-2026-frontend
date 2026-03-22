@@ -1,28 +1,26 @@
 import { Globe } from "lucide-react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
-import { cn } from "@/shared/lib/utils.ts";
-import { Button } from "@/shared/ui/Button/Button.tsx";
+import { cn } from "@/shared/lib/utils";
+import { Button } from "@/shared/ui/Button/Button";
 
 interface LangSwitcherProps {
   className?: string;
 }
 
 export const LangSwitcher = memo(({ className }: LangSwitcherProps) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation("common");
 
   const toggleLang = async () => {
     i18n.changeLanguage(i18n.language === "ru" ? "en" : "ru");
   };
-
-  // const currentLang = i18n.language.startsWith("ru") ? "RU" : "EN";
 
   return (
     <Button
       type="button"
       variant="ghost"
       size="icon-lg"
-      aria-label="Переключить язык"
+      aria-label={t("switchLanguage")}
       onClick={toggleLang}
       className={cn(className)}
     >

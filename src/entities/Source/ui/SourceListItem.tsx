@@ -1,6 +1,9 @@
+import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib/utils";
 import { Switch } from "@/shared/ui/Switch/Switch";
 import { SOURCE_TYPE_CONFIG } from "../model/consts/sourceTypeConfig";
+import { SourceStatus } from "../model/types/source";
 import type { Source } from "../model/types/source";
 
 interface SourceListItemProps {
@@ -9,14 +12,25 @@ interface SourceListItemProps {
 }
 
 export function SourceListItem({ source, onToggle }: SourceListItemProps) {
+  const { t } = useTranslation("workspace");
+
+  const STATUS_LABEL: Record<SourceStatus, string | null> = {
+    [SourceStatus.PROCESSED]: null,
+    [SourceStatus.PENDING]: t("processing"),
+    [SourceStatus.FAILED]: t("sourceError"),
+  };
+
   const config = SOURCE_TYPE_CONFIG[source.type];
   const Icon = config.icon;
-  const isActive = source.includedInContext;
+  const isProcessed = source.status === SourceStatus.PROCESSED;
+  const isActive = source.includedInContext && isProcessed;
+  const statusLabel = STATUS_LABEL[source.status];
 
   return (
     <div
       className={cn(
         "group relative overflow-hidden rounded-xl border p-3 transition-all",
+        !isProcessed && "opacity-60",
         isActive
           ? cn(config.activeBg, config.activeBorder)
           : "border-border/40 bg-muted/10 hover:bg-muted/20 hover:border-border/60",
@@ -29,12 +43,16 @@ export function SourceListItem({ source, onToggle }: SourceListItemProps) {
             isActive ? config.iconBg : "bg-muted/40",
           )}
         >
-          <Icon
-            className={cn(
-              "h-4 w-4",
-              isActive ? config.iconColor : "text-muted-foreground/60",
-            )}
-          />
+          {source.status === SourceStatus.PENDING ? (
+            <Loader2 className="text-muted-foreground/60 h-4 w-4 animate-spin" />
+          ) : (
+            <Icon
+              className={cn(
+                "h-4 w-4",
+                isActive ? config.iconColor : "text-muted-foreground/60",
+              )}
+            />
+          )}
         </div>
 
         <div className="min-w-0 flex-1">
@@ -60,12 +78,25 @@ export function SourceListItem({ source, onToggle }: SourceListItemProps) {
             {source.size && (
               <span className="text-muted-foreground/40 text-[10px]">{source.size}</span>
             )}
+            {statusLabel && (
+              <span
+                className={cn(
+                  "text-[10px] font-medium",
+                  source.status === SourceStatus.FAILED
+                    ? "text-destructive"
+                    : "text-muted-foreground/50",
+                )}
+              >
+                {statusLabel}
+              </span>
+            )}
           </div>
         </div>
 
         <Switch
           size="sm"
           checked={isActive}
+          disabled={!isProcessed}
           onCheckedChange={(checked) => onToggle(source.id, checked)}
         />
       </div>

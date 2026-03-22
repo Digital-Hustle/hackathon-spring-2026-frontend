@@ -2,9 +2,11 @@ import Placeholder from "@tiptap/extension-placeholder";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useCallback, useEffect } from "react";
-import { useUpdateNoteMutation, useWorkspaceNoteQuery } from "@/entities/WorkspaceNote";
+import { useTranslation } from "react-i18next";
+import { useWorkspaceNoteQuery } from "@/entities/WorkspaceNote";
 import { useDebounce } from "@/shared/hooks/useDebounce";
 import { EditorToolbar } from "./EditorToolbar";
+import { useUpdateNoteMutation } from "../api/mutations";
 import type { JSONContent } from "@tiptap/react";
 
 const AUTOSAVE_DELAY = 2000;
@@ -15,6 +17,7 @@ interface WorkspaceNoteEditorProps {
 }
 
 export function WorkspaceNoteEditor({ workspaceId, noteId }: WorkspaceNoteEditorProps) {
+  const { t } = useTranslation("workspace");
   const { data: note, isLoading } = useWorkspaceNoteQuery(workspaceId, noteId);
   const updateNote = useUpdateNoteMutation(workspaceId, noteId);
 
@@ -31,7 +34,7 @@ export function WorkspaceNoteEditor({ workspaceId, noteId }: WorkspaceNoteEditor
     extensions: [
       StarterKit,
       Placeholder.configure({
-        placeholder: "Начните писать заметку...",
+        placeholder: t("startWritingNote"),
       }),
     ],
     content: note?.contentJson ?? {
@@ -58,7 +61,7 @@ export function WorkspaceNoteEditor({ workspaceId, noteId }: WorkspaceNoteEditor
   if (isLoading) {
     return (
       <div className="flex items-center justify-center px-3 py-8">
-        <span className="text-muted-foreground/40 text-xs">Загрузка заметки...</span>
+        <span className="text-muted-foreground/40 text-xs">{t("loadingNote")}</span>
       </div>
     );
   }

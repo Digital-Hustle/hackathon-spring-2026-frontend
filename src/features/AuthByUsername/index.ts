@@ -1,3 +1,3 @@
-import { LoginForm } from "./ui/LoginForm.tsx";
+import { LoginForm } from "./ui/LoginForm";
 
 export { LoginForm };

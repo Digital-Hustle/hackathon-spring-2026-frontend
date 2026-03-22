@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 
 import { cn } from "@/shared/lib/utils";
 
@@ -42,6 +43,8 @@ export const WorkSpaceList = memo(
     className,
     onToggleFavorite,
   }: WorkSpaceListProps) => {
+    const { t } = useTranslation("main");
+
     if (!isLoading && workspaces.length === 0) {
       return (
         <div
@@ -51,23 +54,24 @@ export const WorkSpaceList = memo(
           )}
         >
           <span className="text-5xl">📂</span>
-          <p className="text-muted-foreground mt-4 text-sm">
-            Рабочих пространств пока нет
-          </p>
+          <p className="text-muted-foreground mt-4 text-sm">{t("noWorkspacesYet")}</p>
         </div>
       );
     }
 
     return (
       <div className={cn(containerClasses[view], className)}>
-        {workspaces.map((workspace) => (
-          <WorkSpaceListItem
-            key={workspace.id}
-            workspace={workspace}
-            view={view}
-            onToggleFavorite={onToggleFavorite}
-          />
-        ))}
+        {workspaces.map(
+          (workspace) =>
+            workspace && (
+              <WorkSpaceListItem
+                key={workspace.id}
+                workspace={workspace}
+                view={view}
+                onToggleFavorite={onToggleFavorite}
+              />
+            ),
+        )}
         {isLoading && getSkeletons(view)}
       </div>
     );

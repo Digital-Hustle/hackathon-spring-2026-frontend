@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { getRouteProfile } from "@/shared/const/router";
@@ -11,6 +12,7 @@ import type { RegisterByUsernameParams } from "../model/types/registerSchema.ts"
 
 export const RegisterForm = () => {
   const [serverError, setServerError] = useState<string | null>(null);
+  const { t } = useTranslation("auth");
   const registerMutation = useRegisterMutation();
   const navigate = useNavigate();
 
@@ -38,7 +40,7 @@ export const RegisterForm = () => {
       const data = await registerMutation.mutateAsync(values);
       navigate(getRouteProfile(data.id), { replace: true });
     } catch {
-      setServerError("Ошибка регистрации. Проверь данные и попробуй ещё раз.");
+      setServerError(t("registerError"));
     }
   });
 
@@ -60,14 +62,14 @@ export const RegisterForm = () => {
             : undefined
         }
         {...register("username", {
-          required: "Введите username",
+          required: t("enterUsername"),
           minLength: {
             value: 3,
-            message: "Минимум 3 символа",
+            message: t("min3Chars"),
           },
           pattern: {
             value: /^\S+$/,
-            message: "Пробелы запрещены",
+            message: t("noSpaces"),
           },
         })}
       />
@@ -84,14 +86,14 @@ export const RegisterForm = () => {
             : undefined
         }
         {...register("password", {
-          required: "Введите пароль",
+          required: t("enterPassword"),
           minLength: {
             value: 6,
-            message: "Минимум 6 символов",
+            message: t("min6Chars"),
           },
           pattern: {
             value: /^\S+$/,
-            message: "Пробелы запрещены",
+            message: t("noSpaces"),
           },
         })}
       />
@@ -108,12 +110,12 @@ export const RegisterForm = () => {
             : undefined
         }
         {...register("passwordConfirmation", {
-          required: "Подтвердите пароль",
+          required: t("confirmPassword"),
           pattern: {
             value: /^\S+$/,
-            message: "Пробелы запрещены",
+            message: t("noSpaces"),
           },
-          validate: (value) => value === password || "Пароли не совпадают",
+          validate: (value) => value === password || t("passwordsMismatch"),
         })}
       />
 
@@ -129,12 +131,10 @@ export const RegisterForm = () => {
         className="w-full"
         loading={pending}
       >
-        {pending ? "Создаю аккаунт…" : "Создать аккаунт"}
+        {pending ? t("creatingAccount") : t("createAccount")}
       </Button>
 
-      <p className="text-muted-foreground text-xs leading-5">
-        Нажимая «Создать аккаунт», ты соглашаешься с условиями сервиса.
-      </p>
+      <p className="text-muted-foreground text-xs leading-5">{t("termsAgreement")}</p>
     </form>
   );
 };

@@ -6,6 +6,7 @@ import {
   ScrollText,
   WalletCards,
 } from "lucide-react";
+import i18n from "@/shared/config/i18n/i18n";
 import {
   getRouteAudio,
   getRouteBrief,
@@ -20,32 +21,32 @@ export function getStudioTools(workspaceId: string): StudioTool[] {
   return [
     {
       id: "audio-summary",
-      title: "Аудиоинтервью",
-      description: "Аудио-версия вашего исследования в формате интервью",
+      title: i18n.t("audioInterview", { ns: "common" }),
+      description: i18n.t("audioInterviewDesc", { ns: "common" }),
       href: getRouteAudio(workspaceId),
       icon: AudioLines,
       colorScheme: "orange",
     },
     {
       id: "mind-map",
-      title: "Ментальная карта",
-      description: "Визуальная карта связей",
+      title: i18n.t("mindMap", { ns: "common" }),
+      description: i18n.t("mindMapDesc", { ns: "common" }),
       href: getRouteMindMap(workspaceId),
       icon: BrainCircuit,
       colorScheme: "green",
     },
     {
       id: "brief",
-      title: "Отчёты",
-      description: "Краткая выжимка из источников",
+      title: i18n.t("reports", { ns: "common" }),
+      description: i18n.t("reportsDesc", { ns: "common" }),
       href: getRouteBrief(workspaceId),
       icon: FileText,
       colorScheme: "blue",
     },
     {
       id: "presentation",
-      title: "Презентация",
-      description: "Генерация слайдов",
+      title: i18n.t("presentation", { ns: "common" }),
+      description: i18n.t("presentationDesc", { ns: "common" }),
       href: getRoutePresentation(workspaceId),
       icon: Presentation,
       colorScheme: "purple",
@@ -53,8 +54,8 @@ export function getStudioTools(workspaceId: string): StudioTool[] {
     },
     {
       id: "quiz",
-      title: "Тест",
-      description: "Проверка знаний по источникам",
+      title: i18n.t("quiz", { ns: "common" }),
+      description: i18n.t("quizDesc", { ns: "common" }),
       href: getRouteQuiz(workspaceId),
       icon: ScrollText,
       colorScheme: "yellow",
@@ -62,8 +63,8 @@ export function getStudioTools(workspaceId: string): StudioTool[] {
     },
     {
       id: "cards",
-      title: "Карточки",
-      description: "Флеш-карточки для запоминания",
+      title: i18n.t("cards", { ns: "common" }),
+      description: i18n.t("cardsDesc", { ns: "common" }),
       href: getRouteCards(workspaceId),
       icon: WalletCards,
       colorScheme: "cyan",

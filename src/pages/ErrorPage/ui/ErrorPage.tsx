@@ -3,16 +3,16 @@ import { useTranslation } from "react-i18next";
 import { StatusPage } from "@/widgets/StatusPage";
 
 const ErrorPage = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("error");
 
   return (
     <StatusPage
-      code={t("Ошибка")}
-      title={t("Произошла непредвиденная ошибка")}
-      description={t("Попробуйте обновить страницу.")}
+      code={t("error")}
+      title={t("unexpectedError")}
+      description={t("tryRefreshing")}
       Icon={AlertTriangle}
       action={{
-        label: t("Обновить страницу"),
+        label: t("refreshPage"),
         onClick: () => location.reload(),
       }}
     />

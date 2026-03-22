@@ -1,20 +1,18 @@
 export { WorkSpaceSize, WorkSpaceView } from "./model/consts/workSpace";
 export type { Workspace } from "./model/types/workSpace";
+export type { WorkspaceDto } from "./api/dto";
+export { mapWorkspaceDto, mapWorkspacesFromDto } from "./lib/mappers";
 
 export { WorkSpaceList } from "./ui/WorkSpaceList";
 export { WorkSpaceListItem } from "./ui/WorkSpaceListItem";
 export { WorkSpaceListItemSkeleton } from "./ui/WorkSpaceListItemSkeleton";
 
 export {
+  workspaceKeys,
+  infiniteListKey,
+  updateWorkspaceInPages,
   useWorkspacesQuery,
   useInfiniteWorkspacesQuery,
   useWorkspaceQuery,
-  useCreateWorkspaceMutation,
-  useUpdateWorkspaceMutation,
 } from "./api/queries";
-export type {
-  GetWorkspaceResponseDto,
-  GetWorkspacesResponseDto,
-  CreateWorkspaceResponseDto,
-  UpdateWorkspaceRequestDto,
-} from "./api/dto";
+export type { InfiniteWorkspaces } from "./api/queries";

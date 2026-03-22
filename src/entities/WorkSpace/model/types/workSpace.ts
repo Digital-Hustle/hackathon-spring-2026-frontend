@@ -3,10 +3,10 @@ import type { WorkSpaceSize } from "../consts/workSpace";
 export interface Workspace {
   id: string;
   title: string;
+  icon: string | null;
   createdAt: string;
-  updatedAt: string;
-  favorite: boolean;
-  sizeType: WorkSpaceSize;
-  tags: string[];
-  emoji: string;
+  isFavourite: boolean;
+  cardType: WorkSpaceSize;
+  type: string | null;
+  tag: string | null;
 }

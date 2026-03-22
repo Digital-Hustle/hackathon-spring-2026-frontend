@@ -1,0 +1,11 @@
+{
+  "all": "All",
+  "favorites": "Favorites",
+  "workspaces": "Workspaces",
+  "workspacesDescription": "Your projects and notes",
+  "create": "Create",
+  "searchPlaceholder": "Search workspaces...",
+  "gridView": "Grid",
+  "listView": "List",
+  "noWorkspacesYet": "No workspaces yet"
+}

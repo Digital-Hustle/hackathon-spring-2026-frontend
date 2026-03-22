@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState, useCallback } from "react";
 
-import { LOCAL_STORAGE_THEME_MODE_KEY } from "@/shared/const/localstorage.ts";
+import { LOCAL_STORAGE_THEME_MODE_KEY } from "@/shared/const/localstorage";
 
 import {
   ThemeContext,

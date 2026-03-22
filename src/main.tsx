@@ -10,7 +10,7 @@ import ThemeProvider from "@/app/providers/ThemeProvider/ui/ThemeProvider";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { queryClient } from "@/shared/api/queryClient";
-import App from "./app/App.tsx";
+import App from "./app/App";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

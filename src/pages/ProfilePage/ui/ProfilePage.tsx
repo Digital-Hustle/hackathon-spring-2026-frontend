@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
 import {
@@ -19,6 +20,7 @@ import { ContentContainer } from "@/shared/ui/ContentContainer/ContentContainer"
 import { CreateProfileView } from "./CreateProfileView";
 
 const ProfilePage = () => {
+  const { t } = useTranslation("profile");
   const { id } = useParams<{ id: string }>();
   const authData = useUserStore((state) => state.authData);
   const isOwner = authData?.id === id;
@@ -78,7 +80,7 @@ const ProfilePage = () => {
           profile={profile!}
           photoUrl={photo.photoUrl}
           tags={["Hackathon 2026", "By Digital Hustle"]}
-          label={isOwner ? "Ваш аккаунт" : "Аккаунт участника"}
+          label={isOwner ? t("yourAccount") : t("memberAccount")}
           avatarAction={
             isOwner && edit.isEditing ? (
               <PhotoUploadZone

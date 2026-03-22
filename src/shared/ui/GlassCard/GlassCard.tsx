@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { cn } from "@/shared/lib/utils";
 import type { ReactNode } from "react";
@@ -59,6 +60,7 @@ export function GlassCard({
   comingSoon,
   className,
 }: GlassCardProps) {
+  const { t } = useTranslation("common");
   const styles = colorSchemeStyles[colorScheme];
 
   const content = (
@@ -84,7 +86,7 @@ export function GlassCard({
       </span>
       {comingSoon && (
         <span className="bg-muted/80 text-muted-foreground absolute right-1.5 bottom-1.5 rounded-md px-1.5 py-0.5 text-[8px] font-semibold">
-          Скоро
+          {t("comingSoon")}
         </span>
       )}
     </div>

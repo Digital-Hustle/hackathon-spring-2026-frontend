@@ -1,3 +1,3 @@
-import { StatusPage } from "./ui/StatusPage.tsx";
+import { StatusPage } from "./ui/StatusPage";
 
 export { StatusPage };

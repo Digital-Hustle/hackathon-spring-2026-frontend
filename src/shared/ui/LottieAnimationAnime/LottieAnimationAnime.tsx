@@ -1,7 +1,7 @@
 import Lottie, { type LottieRefCurrentProps } from "lottie-react";
 import { useEffect, useRef } from "react";
-import anime from "@/shared/assets/lottie/anime.json";
-import { cn } from "@/shared/lib/utils.ts";
+import robot from "@/shared/assets/lottie/robot.json";
+import { cn } from "@/shared/lib/utils";
 
 type Direction = 1 | -1;
 
@@ -10,7 +10,7 @@ interface AnimeLottieProps {
   speed?: number;
 }
 
-const LottieAnimationAnime = ({ className, speed = 0.5 }: AnimeLottieProps) => {
+const LottieAnimationAnime = ({ className, speed = 1 }: AnimeLottieProps) => {
   const lottieRef = useRef<LottieRefCurrentProps>(null);
   const directionRef = useRef<Direction>(1);
 
@@ -34,20 +34,15 @@ const LottieAnimationAnime = ({ className, speed = 0.5 }: AnimeLottieProps) => {
   };
 
   return (
-    <div
-      className={cn(
-        "pointer-events-none absolute inset-0 flex items-end justify-end",
-        className,
-      )}
-    >
-      <div className="h-[74%] w-[74%] max-w-[520px] opacity-85 lg:h-[92%] lg:w-[92%] lg:max-w-[620px]">
+    <div className={cn("pointer-events-none absolute right-0 bottom-0 z-0", className)}>
+      <div className="w-[260px] md:w-[320px] lg:w-[420px] xl:w-[500px]">
         <Lottie
           lottieRef={lottieRef}
-          animationData={anime}
+          animationData={robot}
           autoplay={false}
           loop={false}
           onComplete={handleComplete}
-          className="h-full w-full translate-x-[-10%] translate-y-[-5%] scale-[1.3] lg:translate-x-[0%] lg:translate-y-[3%] lg:scale-[1.08]"
+          className="h-full w-full opacity-85"
         />
       </div>
     </div>

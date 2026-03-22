@@ -6,17 +6,17 @@ import { getRouteAuth, getRouteMain } from "@/shared/const/router";
 import { StatusPage } from "@/widgets/StatusPage";
 
 const ForbiddenPage = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("forbidden");
   const isAuth = Boolean(useUserStore((s) => s.authData));
 
   return (
     <StatusPage
       code="403"
-      title={t("Доступ запрещён")}
-      description={t("У вас нет прав для просмотра этой страницы.")}
+      title={t("accessDenied")}
+      description={t("noPermission")}
       Icon={ShieldAlert}
       action={{
-        label: t("Вернуться на главную"),
+        label: t("backToMain"),
         to: isAuth ? getRouteMain() : getRouteAuth(),
       }}
     />
