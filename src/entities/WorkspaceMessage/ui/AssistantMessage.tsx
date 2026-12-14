@@ -1,4 +1,4 @@
-import { Copy, Sparkles } from "lucide-react";
+import { Copy } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { WorkspaceMessage } from "../model/types/workspaceMessage";
@@ -18,32 +18,17 @@ export function AssistantMessage({ message }: AssistantMessageProps) {
   }, [message.content]);
 
   return (
-    <div className="flex justify-start">
-      <div className="bg-brand-gradient mt-1 mr-3 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-xl shadow-sm">
-        <Sparkles className="text-brand-gradient-foreground h-3.5 w-3.5" />
-      </div>
-
-      <div className="max-w-none flex-1">
-        <div className="border-border/60 border-l-primary bg-card/50 rounded-2xl rounded-tl-sm border border-l-2 p-4 backdrop-blur-md md:p-5">
-          <p className="text-primary mb-3 text-[10px] font-bold tracking-widest uppercase">
-            obCIdian AI
-          </p>
-          <div className="prose prose-sm dark:prose-invert max-w-none">
-            <p className="text-foreground/85 text-sm leading-relaxed whitespace-pre-wrap">
-              {message.content}
-            </p>
-          </div>
-
-          <div className="border-border/30 mt-4 flex items-center justify-end border-t pt-3">
-            <button
-              onClick={handleCopy}
-              className="text-muted-foreground/50 hover:text-muted-foreground flex items-center gap-1 text-[10px] transition-colors"
-            >
-              <Copy className="h-3 w-3" />
-              {copied ? t("copied") : t("copy")}
-            </button>
-          </div>
-        </div>
+    <div className="bg-card rounded-xl border p-4 md:p-5">
+      <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
+      <div className="mt-3 flex justify-end">
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 rounded px-2 py-1 text-xs"
+        >
+          <Copy className="size-3" />
+          {copied ? t("copied") : t("copy")}
+        </button>
       </div>
     </div>
   );

@@ -74,7 +74,7 @@ export function HistoryList({
   return (
     <div
       ref={containerRef}
-      className="hide-scrollbar min-h-0 flex-1 space-y-6 overflow-auto px-6 py-6 pb-44 lg:px-10"
+      className="hide-scrollbar min-h-0 flex-1 space-y-4 overflow-auto px-4 py-5 lg:px-8"
     >
       {isFetchingNextPage && (
         <div className="flex justify-center py-3">

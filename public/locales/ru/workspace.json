@@ -15,10 +15,11 @@
   "sourcesCount": "{{count}} источников",
   "toggleLeftPanel": "Переключить левую панель",
   "toggleRightPanel": "Переключить правую панель",
+  "selectReadySource": "Выберите обработанный источник",
   "uploadAtLeastOneFile": "Загрузите хотя бы один файл",
   "dashboard": "Дашборд",
   "startDialog": "Начните диалог",
-  "startDialogDescription": "Задайте вопрос по загруженным источникам или выберите одну из подсказок ниже",
+  "startDialogDescription": "Задайте вопрос по выбранным источникам.",
   "uploadError": "Не удалось загрузить файл. Попробуйте позже.",
   "uploadDescription": "Загрузите файл для анализа (PDF, DOC, DOCX, TXT). Максимум {{maxSize}} МБ.",
   "clickToSelectFile": "Нажмите для выбора файла",
@@ -40,7 +41,7 @@
   "undo": "Отменить",
   "redo": "Повторить",
   "searchSources": "Поиск источников...",
-  "askAboutSources": "Спросите что-нибудь по источникам...",
+  "askAboutSources": "Вопрос по источникам",
   "sendMessage": "Отправить сообщение",
   "inContext": "{{selected}} из {{total}} в контексте",
   "deselectAll": "Снять все",
@@ -49,5 +50,5 @@
   "sourceError": "Ошибка",
   "copied": "Скопировано!",
   "copy": "Копировать",
-  "analyzingSources": "Анализирую источники..."
+  "analyzingSources": "Готовлю ответ…"
 }

@@ -15,10 +15,11 @@
   "sourcesCount": "{{count}} sources",
   "toggleLeftPanel": "Toggle left panel",
   "toggleRightPanel": "Toggle right panel",
+  "selectReadySource": "Select a processed source",
   "uploadAtLeastOneFile": "Upload at least one file",
   "dashboard": "Dashboard",
   "startDialog": "Start a dialog",
-  "startDialogDescription": "Ask a question about your uploaded sources or choose one of the prompts below",
+  "startDialogDescription": "Ask a question about the selected sources.",
   "uploadError": "Failed to upload file. Please try again later.",
   "uploadDescription": "Upload a file for analysis (PDF, DOC, DOCX, TXT). Max {{maxSize}} MB.",
   "clickToSelectFile": "Click to select a file",
@@ -40,7 +41,7 @@
   "undo": "Undo",
   "redo": "Redo",
   "searchSources": "Search sources...",
-  "askAboutSources": "Ask something about your sources...",
+  "askAboutSources": "Question about selected sources",
   "sendMessage": "Send message",
   "inContext": "{{selected}} of {{total}} in context",
   "deselectAll": "Deselect all",
@@ -49,5 +50,5 @@
   "sourceError": "Error",
   "copied": "Copied!",
   "copy": "Copy",
-  "analyzingSources": "Analyzing sources..."
+  "analyzingSources": "Preparing an answer…"
 }

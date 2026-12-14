@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
-import { useSourcesQuery } from "@/entities/Source";
+import { useTranslation } from "react-i18next";
+import { SourceStatus, useSourcesQuery } from "@/entities/Source";
 import { useInfiniteHistoryQuery } from "@/entities/WorkspaceMessage";
 import { RequestInput, useSendMessageMutation } from "@/features/send-workspace-request";
 import { HistoryList } from "./HistoryList";
@@ -34,8 +35,17 @@ export function WorkspaceHistoryPanel({
     return [...data.pages].reverse().flatMap((p) => p.items);
   }, [data]);
 
-  const hasSources = sources.length > 0;
-  const selectedSourceCount = sources.filter((s) => s.includedInContext).length;
+  const { t } = useTranslation("workspace");
+  const readySources = sources.filter(
+    (source) => source.status === SourceStatus.PROCESSED,
+  );
+  const selectedSourceCount = readySources.filter(
+    (source) => source.includedInContext,
+  ).length;
+  const disabledReason =
+    selectedSourceCount > 0
+      ? undefined
+      : t(sources.length === 0 ? "uploadAtLeastOneFile" : "selectReadySource");
 
   const handleSend = useCallback(
     (content: string) => {
@@ -67,7 +77,7 @@ export function WorkspaceHistoryPanel({
       <RequestInput
         onSend={handleSend}
         isPending={sendMessage.isPending}
-        isDisabled={!hasSources}
+        disabledReason={disabledReason}
       />
     </div>
   );
