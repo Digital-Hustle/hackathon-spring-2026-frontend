@@ -95,6 +95,7 @@ export function SourceListItem({ source, onToggle }: SourceListItemProps) {
 
         <Switch
           size="sm"
+          aria-label={source.title}
           checked={isActive}
           disabled={!isProcessed}
           onCheckedChange={(checked) => onToggle(source.id, checked)}

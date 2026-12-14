@@ -8,7 +8,7 @@ export function UserMessage({ message }: UserMessageProps) {
   return (
     <div className="flex justify-end">
       <div className="max-w-[82%]">
-        <div className="bg-brand-gradient text-brand-gradient-foreground rounded-2xl rounded-tr-sm p-4 shadow-sm md:p-5">
+        <div className="bg-secondary text-secondary-foreground rounded-xl p-4 md:p-5">
           <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
         </div>
       </div>

@@ -1,8 +1,7 @@
 import { Database, PanelLeftClose, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SourceListItem, useSourcesQuery } from "@/entities/Source";
-import { useInfiniteHistoryQuery } from "@/entities/WorkspaceMessage";
+import { SourceListItem, SourceStatus, useSourcesQuery } from "@/entities/Source";
 import { SourceSearchInput, filterSources } from "@/features/search-sources";
 import {
   ToggleAllSourcesButton,
@@ -19,8 +18,6 @@ interface SourcesPanelProps {
 export function SourcesPanel({ workspaceId, onToggleCollapse }: SourcesPanelProps) {
   const { t } = useTranslation("workspace");
   const { data: sources = [] } = useSourcesQuery(workspaceId);
-  const { data: historyData } = useInfiniteHistoryQuery(workspaceId);
-  const messageCount = historyData?.pages[0]?.total ?? 0;
   const toggleSource = useToggleSourceMutation(workspaceId);
   const toggleAll = useToggleAllSourcesMutation(workspaceId);
 
@@ -32,8 +29,11 @@ export function SourcesPanel({ workspaceId, onToggleCollapse }: SourcesPanelProp
     [sources, searchQuery],
   );
 
-  const selectedCount = sources.filter((s) => s.includedInContext).length;
-  const allSelected = sources.length > 0 && selectedCount === sources.length;
+  const readySources = sources.filter(
+    (source) => source.status === SourceStatus.PROCESSED,
+  );
+  const selectedCount = readySources.filter((source) => source.includedInContext).length;
+  const allSelected = readySources.length > 0 && selectedCount === readySources.length;
 
   const handleToggleSource = (sourceId: string, isSelected: boolean) => {
     toggleSource.mutate({ sourceId, isSelected });
@@ -41,28 +41,20 @@ export function SourcesPanel({ workspaceId, onToggleCollapse }: SourcesPanelProp
 
   const handleToggleAll = (isSelected: boolean) => {
     toggleAll.mutate({
-      sourceIds: sources.map((s) => s.id),
+      sourceIds: readySources.map((source) => source.id),
       isSelected,
     });
   };
 
   return (
     <>
-      <aside className="border-border/50 bg-card/30 flex h-full min-w-0 flex-col border-r backdrop-blur-2xl">
-        <div className="border-border/50 relative overflow-hidden border-b p-4">
-          <div className="from-primary/20 via-primary/6 pointer-events-none absolute inset-0 bg-gradient-to-br to-transparent" />
+      <aside className="bg-card flex h-full min-w-0 flex-col border-r">
+        <div className="flex items-center justify-between border-b px-4 py-3">
           <div className="relative flex items-center gap-2">
             <div className="bg-primary/20 flex h-8 w-8 items-center justify-center rounded-xl">
               <Database className="text-primary h-4 w-4" />
             </div>
-            <div>
-              <span className="text-foreground/90 text-sm font-semibold">
-                {t("sources")}
-              </span>
-              <p className="text-muted-foreground/50 text-[10px]">
-                {t("activeCount", { selected: selectedCount, total: sources.length })}
-              </p>
-            </div>
+            <h2 className="text-sm font-semibold">{t("sources")}</h2>
           </div>
           <button
             type="button"
@@ -79,12 +71,14 @@ export function SourcesPanel({ workspaceId, onToggleCollapse }: SourcesPanelProp
           onChange={setSearchQuery}
         />
 
-        <ToggleAllSourcesButton
-          selectedCount={selectedCount}
-          totalCount={sources.length}
-          allSelected={allSelected}
-          onToggleAll={handleToggleAll}
-        />
+        {readySources.length > 0 && (
+          <ToggleAllSourcesButton
+            selectedCount={selectedCount}
+            totalCount={readySources.length}
+            allSelected={allSelected}
+            onToggleAll={handleToggleAll}
+          />
+        )}
 
         <div className="hide-scrollbar flex-1 space-y-2 overflow-auto px-3 py-3">
           {filtered.length === 0 && (
@@ -99,13 +93,6 @@ export function SourcesPanel({ workspaceId, onToggleCollapse }: SourcesPanelProp
               onToggle={handleToggleSource}
             />
           ))}
-        </div>
-
-        <div className="border-border/50 border-t px-3 py-2.5">
-          <div className="flex items-center justify-between text-[10px]">
-            <span className="text-muted-foreground/40">{t("messages")}</span>
-            <span className="text-muted-foreground font-medium">{messageCount}</span>
-          </div>
         </div>
 
         <div className="border-border/50 border-t p-3">

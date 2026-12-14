@@ -3,6 +3,7 @@ export interface SourceDto {
   originalName: string;
   contentType: string;
   size: number;
+  isActive?: boolean | null;
   status: string;
   workspaceId: string;
   createdAt: string;

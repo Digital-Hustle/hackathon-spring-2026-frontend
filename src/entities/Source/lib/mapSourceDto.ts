@@ -34,7 +34,7 @@ export function mapSourceDto(dto: SourceDto): Source {
     type: resolveSourceType(dto.contentType),
     size: dto.size ? formatFileSize(dto.size) : null,
     status: mapStatus(dto.status),
-    includedInContext: true,
+    includedInContext: dto.isActive ?? true,
     createdAt: dto.createdAt,
   };
 }

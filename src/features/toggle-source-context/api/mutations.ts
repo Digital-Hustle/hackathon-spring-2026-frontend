@@ -44,21 +44,25 @@ export function useToggleAllSourcesMutation(workspaceId: string) {
       sourceIds: string[];
       isSelected: boolean;
     }) => {
-      await Promise.allSettled(
+      const results = await Promise.allSettled(
         sourceIds.map((id) =>
           sourceApi.toggleDocumentActivity(workspaceId, id, {
             isActive: isSelected,
           }),
         ),
       );
+      const failure = results.find((result) => result.status === "rejected");
+      if (failure) throw failure.reason;
     },
-    onMutate: async ({ isSelected }) => {
+    onMutate: async ({ sourceIds, isSelected }) => {
       await qc.cancelQueries({ queryKey: sourceKeys.list(workspaceId) });
 
       const previous = qc.getQueryData<Source[]>(sourceKeys.list(workspaceId));
 
       qc.setQueryData<Source[]>(sourceKeys.list(workspaceId), (old) =>
-        old?.map((s) => ({ ...s, includedInContext: isSelected })),
+        old?.map((s) =>
+          sourceIds.includes(s.id) ? { ...s, includedInContext: isSelected } : s,
+        ),
       );
 
       return { previous };
