@@ -1,4 +1,4 @@
-import { FileText, Sparkles } from "lucide-react";
+import { FileText } from "lucide-react";
 import { memo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
@@ -39,17 +39,6 @@ const BriefPage = () => {
           <Spinner />
         ) : (
           <>
-            <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-blue-500/15">
-              {hasBrief ? (
-                <FileText className="h-8 w-8 text-blue-400" />
-              ) : (
-                <Sparkles className="h-8 w-8 text-blue-400" />
-              )}
-            </div>
-
-            <h2 className="text-foreground mt-5 text-lg font-bold">
-              {hasBrief ? t("reports") : t("createReport")}
-            </h2>
             <p className="text-muted-foreground mt-2 max-w-sm text-center text-sm">
               {t("createReportDescription")}
             </p>

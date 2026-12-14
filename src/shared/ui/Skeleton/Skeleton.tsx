@@ -5,5 +5,5 @@ interface SkeletonProps {
 }
 
 export function Skeleton({ className }: SkeletonProps) {
-  return <div className={cn("bg-muted shimmer rounded-md", className)} />;
+  return <div className={cn("bg-muted rounded-md", className)} />;
 }

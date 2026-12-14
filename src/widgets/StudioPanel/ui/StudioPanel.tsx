@@ -1,4 +1,4 @@
-import { ChevronLeft, PanelRightClose, Plus, StickyNote, Zap } from "lucide-react";
+import { ChevronLeft, PanelRightClose, Plus, StickyNote } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NoteListItem, useWorkspaceNotesQuery } from "@/entities/WorkspaceNote";
@@ -45,18 +45,9 @@ export function StudioPanel({ workspaceId, onToggleCollapse }: StudioPanelProps)
   );
 
   return (
-    <aside className="border-border/50 bg-card/30 flex h-full min-w-0 flex-col border-l backdrop-blur-2xl">
-      <div className="border-border/50 relative overflow-hidden border-b p-4">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-yellow-500/20 via-yellow-500/6 to-transparent" />
-        <div className="relative flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-yellow-500/20">
-            <Zap className="h-4 w-4 text-yellow-400" />
-          </div>
-          <div>
-            <span className="text-foreground/90 text-sm font-bold">{t("studio")}</span>
-            <p className="text-muted-foreground/50 text-[10px]">{t("contentTools")}</p>
-          </div>
-        </div>
+    <aside className="bg-card flex h-full min-w-0 flex-col border-l">
+      <div className="flex items-center justify-between border-b px-4 py-3">
+        <h2 className="text-sm font-semibold">{t("studio")}</h2>
         <button
           type="button"
           onClick={onToggleCollapse}

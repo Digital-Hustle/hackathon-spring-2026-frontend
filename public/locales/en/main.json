@@ -2,10 +2,12 @@
   "all": "All",
   "favorites": "Favorites",
   "workspaces": "Workspaces",
-  "workspacesDescription": "Your projects and notes",
   "create": "Create",
   "searchPlaceholder": "Search workspaces...",
   "gridView": "Grid",
   "listView": "List",
-  "noWorkspacesYet": "No workspaces yet"
+  "noWorkspacesYet": "No workspaces yet",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "untitledWorkspace": "New workspace"
 }

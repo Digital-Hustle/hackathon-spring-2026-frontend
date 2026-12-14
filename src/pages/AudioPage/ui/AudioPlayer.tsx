@@ -98,7 +98,7 @@ export function AudioPlayer({ audioUrl, durationSeconds }: AudioPlayerProps) {
           <div className="relative h-2 w-full overflow-hidden rounded-full">
             <div className="bg-muted absolute inset-0" />
             <div
-              className="bg-brand-gradient absolute inset-y-0 left-0 rounded-full transition-[width] duration-150"
+              className="bg-primary absolute inset-y-0 left-0 rounded-full transition-[width] duration-150"
               style={{ width: `${progress}%` }}
             />
             <input

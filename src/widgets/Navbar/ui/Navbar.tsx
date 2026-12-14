@@ -9,7 +9,6 @@ import { useUserStore } from "@/entities/User";
 import { LangSwitcher } from "@/features/LangSwitcher";
 import { LogoutButton } from "@/features/Logout";
 import { ThemeSwitcher } from "@/features/ThemeSwitcher";
-import logoSrc from "@/shared/assets/logo.svg";
 import { getRouteMain, getRouteProfile } from "@/shared/const/router";
 import { cn } from "@/shared/lib/utils";
 import { AppLink } from "@/shared/ui/AppLink/AppLink";
@@ -30,27 +29,13 @@ export const Navbar = memo(({ className }: NavbarProps) => {
   const fullName = [profile?.name, profile?.surname].filter(Boolean).join(" ");
 
   return (
-    <header
-      className={cn(
-        "border-border/60 bg-background/80 sticky top-0 z-30 border-b backdrop-blur-xl",
-        className,
-      )}
-    >
+    <header className={cn("bg-background sticky top-0 z-30 border-b", className)}>
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4">
         <Link
           to={getRouteMain()}
-          className="flex items-center gap-6"
+          className="focus-visible:outline-ring rounded-sm text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4"
         >
-          <div className="flex items-center gap-2 sm:gap-3">
-            <img
-              src={logoSrc}
-              alt="obCidian"
-              className="h-7 w-7 sm:h-10 sm:w-10"
-            />
-            <p className="text-foreground text-base font-bold tracking-tight sm:text-xl">
-              ob<span className="text-primary">CIdian</span>
-            </p>
-          </div>
+          obCIdian
         </Link>
 
         <div className="flex items-center gap-1.5 sm:gap-3">

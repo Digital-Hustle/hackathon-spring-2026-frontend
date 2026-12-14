@@ -2,10 +2,12 @@
   "all": "Все",
   "favorites": "Избранное",
   "workspaces": "Рабочие пространства",
-  "workspacesDescription": "Ваши проекты и заметки",
   "create": "Создать",
   "searchPlaceholder": "Поиск пространств...",
   "gridView": "Сетка",
   "listView": "Список",
-  "noWorkspacesYet": "Рабочих пространств пока нет"
+  "noWorkspacesYet": "Рабочих пространств пока нет",
+  "addFavorite": "В избранное",
+  "removeFavorite": "Убрать из избранного",
+  "untitledWorkspace": "Новое пространство"
 }
