@@ -30,8 +30,7 @@ const getSkeletons = (view: WorkSpaceView) =>
   ));
 
 const containerClasses: Record<WorkSpaceView, string> = {
-  [WorkSpaceView.BLOCK]:
-    "grid grid-cols-1 gap-4 md:grid-cols-3 md:[grid-auto-rows:minmax(180px,auto)] [grid-auto-flow:dense]",
+  [WorkSpaceView.BLOCK]: "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3",
   [WorkSpaceView.ROW]: "flex flex-col gap-3",
 };
 
@@ -53,8 +52,7 @@ export const WorkSpaceList = memo(
             className,
           )}
         >
-          <span className="text-5xl">📂</span>
-          <p className="text-muted-foreground mt-4 text-sm">{t("noWorkspacesYet")}</p>
+          <p className="text-muted-foreground text-sm">{t("noWorkspacesYet")}</p>
         </div>
       );
     }

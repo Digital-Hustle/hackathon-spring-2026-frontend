@@ -96,15 +96,10 @@ const MainPage = () => {
       size="xl"
       className="py-6 sm:py-8 lg:py-10"
     >
-      <div className="mb-8 flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
-            {t("workspaces")}
-          </h1>
-          <p className="text-muted-foreground mt-1 text-sm">
-            {t("workspacesDescription")}
-          </p>
-        </div>
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <h1 className="text-foreground text-2xl font-bold tracking-tight sm:text-3xl">
+          {t("workspaces")}
+        </h1>
 
         <Button
           size="lg"
@@ -116,21 +111,22 @@ const MainPage = () => {
         </Button>
       </div>
 
-      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
           <Tabs
             items={dashboardTabs}
             value={tab}
             onChange={setTab}
-            className="w-full sm:w-auto"
+            className="w-auto"
           />
 
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
             leftIcon={<Search className="h-4 w-4" />}
-            className="w-72 sm:w-96"
+            className="w-full sm:w-64"
           />
         </div>
 
