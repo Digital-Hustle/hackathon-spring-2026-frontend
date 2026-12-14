@@ -79,7 +79,6 @@ const ProfilePage = () => {
         <ProfileHero
           profile={profile!}
           photoUrl={photo.photoUrl}
-          tags={["Hackathon 2026", "By Digital Hustle"]}
           label={isOwner ? t("yourAccount") : t("memberAccount")}
           avatarAction={
             isOwner && edit.isEditing ? (

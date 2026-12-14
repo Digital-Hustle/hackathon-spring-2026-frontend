@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="./public/image.png" alt="Project preview" width="100%" />
-</p>
-
 # obCIdian
 
 Frontend-приложение для работы с рабочими пространствами, загруженными источниками,
@@ -49,7 +45,6 @@ AI-чатом, заметками, аудио-материалами, отчёт
 - `react-hot-toast`
 - `react-resizable-panels`
 - `@xyflow/react` для mind map canvas
-- `lottie-react`
 
 ### Infrastructure
 
