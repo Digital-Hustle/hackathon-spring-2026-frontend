@@ -100,6 +100,7 @@ export function StudioPanel({ workspaceId, onToggleCollapse }: StudioPanelProps)
                 <button
                   type="button"
                   onClick={handleCreate}
+                  aria-label={t("addNote")}
                   className="bg-primary/12 hover:bg-primary/20 text-primary rounded-lg p-1.5 transition-colors"
                 >
                   <Plus className="h-3 w-3" />

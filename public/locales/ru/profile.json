@@ -1,4 +1,5 @@
 {
+  "profileNotFound": "Профиль не найден.",
   "yourAccount": "Ваш аккаунт",
   "memberAccount": "Аккаунт участника",
   "createProfileError": "Не удалось создать профиль. Попробуйте ещё раз.",

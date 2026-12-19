@@ -67,7 +67,16 @@ const ProfilePage = () => {
   }
 
   if (isNotFound) {
-    return <CreateProfileView profileId={id} />;
+    return isOwner ? (
+      <CreateProfileView profileId={id} />
+    ) : (
+      <ContentContainer
+        size="xl"
+        className="py-6 sm:py-8 lg:py-10"
+      >
+        <p role="status">{t("profileNotFound")}</p>
+      </ContentContainer>
+    );
   }
 
   return (

@@ -6,9 +6,10 @@ import type { User } from "../model/types/user";
 type UserStore = {
   authData: User | null;
   isAuthInitialized: boolean;
+  sessionEnded: boolean;
 
   setAuthData: (user: User) => void;
-  clearAuthData: () => void;
+  clearAuthData: (sessionEnded: boolean) => void;
   setIsAuthInitialized: (value: boolean) => void;
 };
 
@@ -19,13 +20,14 @@ export const useUserStore = create<UserStore>()(
     (set) => ({
       authData: null,
       isAuthInitialized: false,
+      sessionEnded: false,
 
       setAuthData: (user) => {
-        set({ authData: user }, false, "user/setAuthData");
+        set({ authData: user, sessionEnded: false }, false, "user/setAuthData");
       },
 
-      clearAuthData: () => {
-        set({ authData: null }, false, "user/clearAuthData");
+      clearAuthData: (sessionEnded) => {
+        set({ authData: null, sessionEnded }, false, "user/clearAuthData");
       },
 
       setIsAuthInitialized: (value) => {

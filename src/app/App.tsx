@@ -13,6 +13,9 @@ function App() {
 
   useEffect(() => {
     void initAuthData();
+  }, []);
+
+  useEffect(() => {
     onForbidden(() => navigate(getRouteForbidden(), { replace: true }));
   }, [navigate]);
 
