@@ -8,8 +8,8 @@ import { useUserStore } from "../store/userStore";
  * Every logout path (user-initiated, expired session, failed refresh)
  * MUST go through this function so that all side-effects stay in sync.
  */
-export function performLogout(): void {
+export function performLogout(reason: "manual" | "session-ended" = "manual"): void {
   tokenStorage.clear();
   queryClient.clear();
-  useUserStore.getState().clearAuthData();
+  useUserStore.getState().clearAuthData(reason === "session-ended");
 }

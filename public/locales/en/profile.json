@@ -1,4 +1,5 @@
 {
+  "profileNotFound": "Profile not found.",
   "yourAccount": "Your account",
   "memberAccount": "Member account",
   "createProfileError": "Failed to create profile. Please try again.",

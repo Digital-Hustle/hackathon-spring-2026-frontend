@@ -4,10 +4,21 @@ import { tokenStorage } from "@/shared/lib/tokenStorage/tokenStorage";
 import { performLogout } from "./performLogout";
 import { useUserStore } from "../store/userStore";
 
-export const initAuthData = async (): Promise<void> => {
+let initialization: Promise<void> | null = null;
+
+export const initAuthData = (): Promise<void> => {
+  if (useUserStore.getState().isAuthInitialized) return Promise.resolve();
+
+  initialization ??= initializeAuthData().finally(() => {
+    initialization = null;
+  });
+  return initialization;
+};
+
+async function initializeAuthData(): Promise<void> {
   const { setAuthData, setIsAuthInitialized } = useUserStore.getState();
 
-  onSessionExpired(performLogout);
+  onSessionExpired(() => performLogout("session-ended"));
 
   const refreshToken = tokenStorage.getRefresh();
 
@@ -24,8 +35,8 @@ export const initAuthData = async (): Promise<void> => {
       username: data.username,
     });
   } catch {
-    performLogout();
+    performLogout("session-ended");
   } finally {
     setIsAuthInitialized(true);
   }
-};
+}

@@ -32,7 +32,8 @@ export function WorkspaceHistoryPanel({
 
   const messages = useMemo(() => {
     if (!data) return [];
-    return [...data.pages].reverse().flatMap((p) => p.items);
+    // Gateway returns newest-first pages, and newest-first messages in each page.
+    return [...data.pages].reverse().flatMap((p) => [...p.items].reverse());
   }, [data]);
 
   const { t } = useTranslation("workspace");

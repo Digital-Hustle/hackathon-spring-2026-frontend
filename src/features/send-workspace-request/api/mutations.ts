@@ -50,7 +50,7 @@ export function useSendMessageMutation(workspaceId: string) {
           pages: [
             {
               ...firstPage,
-              items: [...firstPage.items, optimisticUserMessage],
+              items: [optimisticUserMessage, ...firstPage.items],
               total: firstPage.total + 1,
             },
             ...old.pages.slice(1),
